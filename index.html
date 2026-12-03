@@ -91,6 +91,7 @@ h2{font-size:clamp(34px,4.6vw,52px);line-height:1.03;letter-spacing:-.025em;marg
 .card h3 button:focus-visible::after{outline:3px solid var(--accent);outline-offset:-3px}
 .card p{margin:0;color:var(--muted);font-size:16px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:8px 0 0;list-style:none}
+.chips li.yr{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 .chips li{font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
 .flag{position:absolute;top:12px;left:12px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .flag.live{background:var(--mark);color:#101216}
@@ -234,18 +235,18 @@ const T = {
     aboutTitle:"About me",aboutText:"I'm a developer from Terrassa (Barcelona). I finished my degree in Multiplatform App Development in 2026 and I'm now doing a Master's in AI & Big Data. I like taking a project from the raw data or the first screen all the way to something people can actually use.",
     contactTitle:"Let's build something",contactText:"I'm looking for a junior role in software, data or AI. Write to me and I'll get back to you quickly.",
     footer:"Hand-coded, no frameworks.",all:"All",data:"Data & AI",apps:"Apps & back end",games:"Games",
-    team:"Team of",teamOnly:"Team",solo:"Solo",progress:"In progress",playable:"Playable",myPart:"My part",code:"Code",play:"Play it",app:"App code",api:"API code",close:"Close"},
+    team:"Team of",teamOnly:"Team",updated:"updated",solo:"Solo",progress:"In progress",playable:"Playable",myPart:"My part",code:"Code",play:"Play it",app:"App code",api:"API code",close:"Close"},
   es:{navProjects:"Proyectos",navAbout:"Sobre mí",navContact:"Contacto",hire:"Contactar",hello:"Busco un puesto junior en Barcelona o en remoto",
     lead:"Construyo software de principio a fin: pipelines de datos y modelos de machine learning en Python, apps Android y backends con Spring Boot.",
     seeWork:"Ver proyectos",projTitle:"Proyectos",projSub:"Abre cualquier proyecto para ver qué hace, qué parte hice yo y el código.",
     aboutTitle:"Sobre mí",aboutText:"Soy desarrollador de Terrassa (Barcelona). Terminé el grado de Desarrollo de Aplicaciones Multiplataforma en 2026 y ahora estoy haciendo un máster en IA y Big Data. Me gusta llevar un proyecto desde los datos en bruto o la primera pantalla hasta algo que la gente pueda usar de verdad.",
     contactTitle:"Construyamos algo",contactText:"Busco un puesto junior de software, datos o IA. Escríbeme y te contesto rápido.",
     footer:"Hecha a mano, sin frameworks.",all:"Todos",data:"Datos e IA",apps:"Apps y backend",games:"Juegos",
-    team:"Equipo de",teamOnly:"En equipo",solo:"Individual",progress:"En curso",playable:"Se puede jugar",myPart:"Mi parte",code:"Código",play:"Jugar",app:"Código de la app",api:"Código de la API",close:"Cerrar"}
+    team:"Equipo de",teamOnly:"En equipo",updated:"actualizado en",solo:"Individual",progress:"En curso",playable:"Se puede jugar",myPart:"Mi parte",code:"Código",play:"Jugar",app:"Código de la app",api:"Código de la API",close:"Cerrar"}
 };
 
 const P = [
- {id:"cpd",cat:"data",name:"CPD Site Optimizer",team:3,progress:true,tags:["Python","DuckDB","scikit-learn","Streamlit"],
+ {id:"cpd",year:"2026",cat:"data",name:"CPD Site Optimizer",team:3,progress:true,tags:["Python","DuckDB","scikit-learn","Streamlit"],
   sumEn:"Where in Spain does it make sense to build a data center? A Big Data platform that answers it for every municipality.",
   sumEs:"¿Dónde de España tiene sentido construir un centro de datos? Una plataforma Big Data que lo responde para cada municipio.",
   en:"It crosses energy, climate, water, population, economy and infrastructure data from public sources for every municipality in Spain. The data goes through Bronze, Silver and Gold layers with Parquet and DuckDB, and a viability classifier produces a municipality ranking that you can explore in a Streamlit dashboard. More than 100 automated tests. A client view (in beta) lets a company describe its project and see the recommended area on a map, with the reasons behind it.",
@@ -254,7 +255,7 @@ const P = [
   partEs:"La ingesta de las fuentes públicas a la capa Bronze (INE, SEPE, REE, AEMET y Open-Meteo, OpenStreetMap, PeeringDB, sismicidad), la limpieza de datos para el modelo, la partición entrenamiento/validación/test y la documentación técnica.",
   noteEn:"Image: the client view beta, still with example figures.",noteEs:"Imagen: beta de la vista para clientes, todavía con cifras de ejemplo.",
   allTags:["Python","pandas","DuckDB","Parquet","scikit-learn","Streamlit","Plotly","pytest"],links:[["code","https://github.com/Kiddgoby/CPD-Site-Optimizer"]]},
- {id:"delivery",cat:"data",name:"IA Delivery Routes",team:3,progress:true,tags:["Python","OR-Tools","OSRM","Streamlit"],
+ {id:"delivery",year:"2026",cat:"data",name:"IA Delivery Routes",team:3,progress:true,tags:["Python","OR-Tools","OSRM","Streamlit"],
   sumEn:"The smallest truck fleet that delivers every perishable order on time, on real road distances.",
   sumEs:"La flota mínima de camiones para entregar cada pedido perecedero a tiempo, con distancias reales por carretera.",
   en:"Delivery planning for a food company in Mataró with customers in Spain, Portugal and Andorra. It's a vehicle-routing problem with capacity and time windows, solved with OR-Tools on a real road-distance matrix. A Streamlit simulator lets you change the fleet and see the routes on a map. 182 automated tests.",
@@ -262,20 +263,20 @@ const P = [
   partEn:"Loading the MySQL database, the road-distance matrix with OSRM, and the Streamlit simulator connected to the route optimiser.",
   partEs:"La carga de la base de datos MySQL, la matriz de distancias por carretera con OSRM y el simulador en Streamlit conectado al optimizador de rutas.",
   allTags:["Python","OR-Tools","OSRM","pandas","Streamlit","Folium","pytest"],links:[["code","https://github.com/marcfg2002/IA-Delivery-Routes"]]},
- {id:"sentiment",cat:"data",name:"Amazon Sentiment Analysis",team:-2,tags:["Python","PyTorch","Transformers","Streamlit"],
+ {id:"sentiment",year:"2026",cat:"data",name:"Amazon Sentiment Analysis",team:-2,tags:["Python","PyTorch","Transformers","Streamlit"],
   sumEn:"Is a Spanish Amazon review positive, neutral or negative? Four models compared fairly, the best one in a web app.",
   sumEs:"¿Una reseña de Amazon en español es positiva, neutra o negativa? Cuatro modelos comparados en igualdad y el mejor, en una app web.",
   en:"NLP and transfer learning: pretrained Spanish Transformers (BETO, DistilBERT-es, multilingual MiniLM) with a hand-built PyTorch classification head, compared against a TF-IDF + logistic regression baseline on 13,500 balanced reviews. The winner is chosen by validation macro F1 and confirmed on test, then partially fine-tuned. A Streamlit dashboard classifies pasted reviews or a whole CSV and shows the sentiment split and average polarity.",
   es:"PLN y transfer learning: Transformers preentrenados en español (BETO, DistilBERT-es y MiniLM multilingüe) con un cabezal de clasificación hecho a mano en PyTorch, comparados con una línea base TF-IDF + regresión logística sobre 13.500 reseñas equilibradas. El ganador se elige por F1 macro en validación y se confirma en test, y después se le aplica fine-tuning parcial. Un dashboard en Streamlit clasifica reseñas pegadas o un CSV entero y muestra el reparto de sentimiento y la polaridad media.",
   noteEn:"Master's NLP assignment, done as a team.",noteEs:"Práctica de PLN del máster, hecha en equipo.",
   allTags:["Python","PyTorch","Hugging Face Transformers","scikit-learn","pandas","Streamlit"],links:[["code","https://github.com/marcfg2002/Amazon-Sentiment-Analysis"]]},
- {id:"imdb",cat:"data",name:"IMDb Score Predictor",team:0,tags:["Python","scikit-learn","Streamlit"],
+ {id:"imdb",year:"2026",cat:"data",name:"IMDb Score Predictor",team:0,tags:["Python","scikit-learn","Streamlit"],
   sumEn:"Predicts a film's IMDb rating and compares four different approaches side by side.",
   sumEs:"Predice la nota IMDb de una película y compara cuatro enfoques distintos.",
   en:"Predicts a film's IMDb rating from its metadata with a decision tree, a random forest and an MLP neural network, and compares them with a rule-based expert system. Everything is evaluated on held-out data with MAE, R² and out-of-bag score, plus a robustness test on films with few votes.",
   es:"Predice la nota IMDb de una película a partir de sus metadatos con un árbol de decisión, un random forest y una red neuronal MLP, y los compara con un sistema experto de reglas. Todo se evalúa sobre datos reservados con MAE, R² y score out-of-bag, más una prueba de robustez con películas de pocos votos.",
   allTags:["Python","scikit-learn","pandas","Streamlit","pytest"],links:[["code","https://github.com/marcfg2002/IMDB-SCORE-PREDICTOR"]]},
- {id:"roap",cat:"apps",name:"ROAP ERP",team:3,tags:["Java","Spring Boot","Thymeleaf"],
+ {id:"roap",year:"2023",upd:"2026",cat:"apps",name:"ROAP ERP",team:3,tags:["Java","Spring Boot","Thymeleaf"],
   sumEn:"Web ERP for a clothing company: orders, suppliers and inventory, with access by role.",
   sumEs:"ERP web para una empresa de ropa: pedidos, proveedores e inventario, con acceso por roles.",
   en:"Users and modules, customer orders with shipments and returns, supplier orders and an inventory with stock alerts and a movement history. Each department only sees its own part, through Spring Security roles.",
@@ -283,13 +284,13 @@ const P = [
   partEn:"The supplier-orders module (orders, garments and categories). In 2026 I upgraded it to Spring Boot 3.5, fixed its security and added the inventory and password-recovery features.",
   partEs:"El módulo de encargos a proveedores (encargos, prendas y categorías). En 2026 lo actualicé a Spring Boot 3.5, arreglé su seguridad y añadí el inventario y la recuperación de contraseña.",
   allTags:["Java","Spring Boot","Spring Security","JPA","Thymeleaf","MySQL"],links:[["code","https://github.com/marcfg2002/roapOK"]]},
- {id:"bergants",cat:"apps",name:"Bergants",team:-1,tags:["Kotlin","Android","Firebase"],
+ {id:"bergants",year:"2023",upd:"2026",cat:"apps",name:"Bergants",team:-1,tags:["Kotlin","Android","Firebase"],
   sumEn:"Android app to run a colla castellera: rehearsals, attendance, transport and members.",
   sumEs:"App Android para gestionar una colla castellera: ensayos, asistencia, transporte y miembros.",
   en:"Rehearsals and performances with attendance and live counts, coach seats and car-sharing, a member directory, news and alerts, with admin and member roles. Admins see who is coming sorted by shoulder height to plan the towers. Updated in 2026 to the current Android SDK.",
   es:"Ensayos y actuaciones con asistencia y recuento en directo, plazas de autocar y coches compartidos, directorio de miembros, noticias y avisos, con roles de administrador y miembro. El administrador ve quién viene ordenado por altura de hombros para montar los castells. Actualizada en 2026 al SDK actual de Android.",
   allTags:["Kotlin","Android","Firebase Auth","Firestore","Navigation","Coroutines"],links:[["code","https://github.com/marcfg2002/AppBergans"]]},
- {id:"room404",cat:"apps",name:"Room 404",team:3,tags:["Kotlin","Compose","Spring Boot"],
+ {id:"room404",year:"2026",cat:"apps",name:"Room 404",team:3,tags:["Kotlin","Compose","Spring Boot"],
   sumEn:"Your phone becomes a fictional operating system full of puzzles, using the real sensors.",
   sumEs:"Tu móvil se convierte en un sistema operativo ficticio lleno de puzzles, usando los sensores reales.",
   en:"Final project of my degree. A mobile experience that mixes story, puzzles and hardware mechanics like the accelerometer and the charger, with accounts, Google login and a ranking served by a Spring Boot API.",
@@ -297,7 +298,7 @@ const P = [
   partEn:"The fake OS and system-update screens (accelerometer and charger mechanics), login and registration, and moving the app's logic into ViewModels. In the API: Google login, JWT sessions, BCrypt password hashing and the ranking.",
   partEs:"El sistema operativo falso y la pantalla de actualización (mecánicas de acelerómetro y cargador), el login y el registro, y el paso de la lógica a ViewModels. En la API: login con Google, sesiones JWT, cifrado de contraseñas con BCrypt y el ranking.",
   allTags:["Kotlin","Jetpack Compose","Retrofit","Spring Boot","JWT","MySQL"],links:[["app","https://github.com/EricRodriguezRojo/Cocky_Camel_Room404_FE"],["api","https://github.com/EricRodriguezRojo/Cocky_Camel_Room404_BE"]]},
- {id:"hospital",cat:"apps",name:"Hospital Nurse App",team:3,tags:["Kotlin","Spring Boot","CI"],
+ {id:"hospital",year:"2025",cat:"apps",name:"Hospital Nurse App",team:3,tags:["Kotlin","Spring Boot","CI"],
   sumEn:"Android app and REST API to manage a hospital's nursing staff.",
   sumEs:"App Android y API REST para gestionar el personal de enfermería de un hospital.",
   en:"Login and registration, a searchable nurse directory and profiles, with a shared cloud database and a continuous-integration pipeline that runs the tests on every push.",
@@ -305,26 +306,26 @@ const P = [
   partEn:"The nurse REST API (create, read, update, delete and login), the GitHub Actions pipeline, and the login, registration, search and nurse-list screens in the app.",
   partEs:"La API REST de enfermeras (alta, consulta, edición, baja y login), el pipeline de GitHub Actions y las pantallas de login, registro, búsqueda y lista de enfermeras.",
   allTags:["Kotlin","Jetpack Compose","Retrofit","Spring Boot","MySQL","GitHub Actions"],links:[["app","https://github.com/EricRodriguezRojo/Cocky_Camel_FE"],["api","https://github.com/EricRodriguezRojo/Cocky_Camel_Hospital"]]},
- {id:"dragon",cat:"games",name:"Dragon Gold Run",team:0,tags:["Unity","C#","Multiplayer"],
+ {id:"dragon",year:"2026",cat:"games",name:"Dragon Gold Run",team:0,tags:["Unity","C#","Multiplayer"],
   sumEn:"2D platformer with accounts, cloud saves, a ranking and a one-on-one LAN race.",
   sumEs:"Plataformas 2D con cuentas, partidas en la nube, ranking y carrera uno contra uno en red local.",
   en:"Collect gold, stomp enemies and dodge a dragon's fireballs. Accounts, cloud saves and a global ranking go through a PHP and MySQL API, and two players can race for 40 coins over the local network with Unity Transport.",
   es:"Recoge oro, aplasta enemigos y esquiva las bolas de fuego de un dragón. Las cuentas, las partidas guardadas y el ranking global van por una API en PHP y MySQL, y dos jugadores pueden competir por 40 monedas en red local con Unity Transport.",
   noteEn:"Image put together from the game's own sprites and backgrounds.",noteEs:"Imagen montada con los sprites y fondos del propio juego.",
   allTags:["Unity","C#","Unity Transport","PHP","MySQL"],links:[["code","https://github.com/marcfg2002/DragonGoldRun"]]},
- {id:"alba",cat:"games",name:"Alba no contesta",team:0,live:true,tags:["JavaScript","HTML","CSS"],
+ {id:"alba",year:"2026",cat:"games",name:"Alba no contesta",team:0,live:true,tags:["JavaScript","HTML","CSS"],
   sumEn:"A missing-person mystery played from her laptop: eight suspects, nine chapters.",
   sumEs:"Un caso de desaparición que se juega desde su portátil: ocho sospechosos, nueve capítulos.",
   en:"A photography student has been missing for six days. Dig through her laptop, question the suspects and connect the clues to solve the case. Best with headphones.",
   es:"Una estudiante de fotografía lleva seis días desaparecida. Revisa su portátil, interroga a los sospechosos y conecta las pistas para resolver el caso. Mejor con auriculares.",
   allTags:["JavaScript","HTML","CSS"],links:[["play","https://marcfg2002.github.io/alba-no-contesta/"],["code","https://github.com/marcfg2002/alba-no-contesta"]]},
- {id:"mansion",cat:"games",name:"Mansión Medianoche",team:0,live:true,tags:["JavaScript","PWA"],
+ {id:"mansion",year:"2026",cat:"games",name:"Mansión Medianoche",team:0,live:true,tags:["JavaScript","PWA"],
   sumEn:"Logic-deduction detective puzzles with a daily case. Installs like an app.",
   sumEs:"Puzzles de deducción con un caso diario. Se instala como una app.",
   en:"Work out where every suspect was from their statements. Chapters, a daily case, ranks and achievements, and it installs on your phone like an app.",
   es:"Deduce dónde estaba cada sospechoso a partir de sus declaraciones. Capítulos, un caso diario, rangos y logros, y se instala en el móvil como una app.",
   allTags:["JavaScript","PWA"],links:[["play","https://marcfg2002.github.io/mansion-medianoche/"],["code","https://github.com/marcfg2002/mansion-medianoche"]]},
- {id:"fogones",cat:"games",name:"Guerra de Fogones",team:0,live:true,tags:["JavaScript","Three.js","PWA"],
+ {id:"fogones",year:"2026",cat:"games",name:"Guerra de Fogones",team:0,live:true,tags:["JavaScript","Three.js","PWA"],
   sumEn:"3D restaurant idle game: grow your kitchen and beat the rivals on price.",
   sumEs:"Juego idle de restaurantes en 3D: haz crecer tu cocina y gana a los rivales en precio.",
   en:"Upgrade your kitchen, hire staff and compete with the rival restaurants on the same street by changing your prices. Made for the phone with Three.js.",
@@ -332,7 +333,7 @@ const P = [
   allTags:["JavaScript","Three.js","PWA"],links:[["play","https://marcfg2002.github.io/guerra-de-fogones/"],["code","https://github.com/marcfg2002/guerra-de-fogones"]]}
 ];
 
-const ORDER = ["cpd","delivery","sentiment","room404","roap","imdb","hospital","bergants","dragon","alba","mansion","fogones"];
+const ORDER = ["cpd","delivery","sentiment","room404","imdb","hospital","roap","bergants","dragon","alba","mansion","fogones"];
 P.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 
 const TIME = [
@@ -351,6 +352,10 @@ const SKILLS = [
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let lang = "en", filter = "all";
 const L = (p, k) => p[k + (lang === "es" ? "Es" : "En")] ?? p[lang] ?? "";
+
+function yearLabel(p) {
+  return p.upd ? `${p.year} · ${T[lang].updated} ${p.upd}` : p.year;
+}
 
 function teamLabel(p) {
   const t = T[lang];
@@ -376,7 +381,7 @@ function renderGrid() {
       <div class="body">
         <h3><button type="button" data-open="${p.id}">${esc(p.name)}</button></h3>
         <p>${esc(lang === "es" ? p.sumEs : p.sumEn)}</p>
-        <ul class="chips">${[teamLabel(p), ...p.tags].filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        <ul class="chips"><li class="yr">${esc(yearLabel(p))}</li>${[teamLabel(p), ...p.tags].filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       </div>
     </li>`).join("");
 }
@@ -384,7 +389,7 @@ function renderGrid() {
 function openProject(id, push = true) {
   const p = P.find(x => x.id === id); if (!p) return;
   const t = T[lang];
-  const meta = [teamLabel(p), p.progress ? t.progress : "", p.live ? t.playable : ""].filter(Boolean);
+  const meta = [yearLabel(p), teamLabel(p), p.progress ? t.progress : "", p.live ? t.playable : ""].filter(Boolean);
   document.getElementById("dBody").innerHTML = `
     <img src="img/${p.id}.webp" alt="${esc(p.name)}" width="1200" height="750">
     <div class="in">
