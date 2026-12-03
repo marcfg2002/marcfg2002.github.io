@@ -3,380 +3,441 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marc Fernández, portfolio</title>
-<meta name="description" content="Marc Fernández, junior software developer in Barcelona: data pipelines, machine learning and Android apps.">
+<title>Marc Fernández, developer</title>
+<meta name="description" content="Marc Fernández, junior software developer in Barcelona: data pipelines, machine learning, Android apps and Spring Boot APIs.">
+<meta property="og:title" content="Marc Fernández, developer">
+<meta property="og:description" content="Data pipelines, machine learning, Android apps and Spring Boot APIs. Barcelona.">
+<meta property="og:image" content="img/delivery.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: clear, confident, like good wayfinding: no fluff.
-   IDEA: a transit map. Each project is a station; three lines meet at one interchange: Marc.
-   PICTURE: the line map in the hero, drawn in SVG; every station links to its project.
-   COLOUR and TYPE: white ground, ink text, three line colours (ultramarine, signal red, transit yellow); Overpass.
-   LAYOUT: map first, then one band per line with stations on a vertical rail, then the timeline and contact. */
+/* VOICE: confident and friendly; a builder showing real work, not a CV.
+   IDEA: a desk of screenshots. Every project is shown by what it looks like, and opens into its story.
+   PICTURE: a fan of real screenshots in the hero, then a filterable grid of project cards.
+   COLOUR and TYPE: white (or near-black at night), ink text, one vivid indigo; Schibsted Grotesk throughout.
+   LAYOUT: sticky bar with always-visible sections, hero, filters + grid, detail dialog, about, contact. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#15171c);--ink:light-dark(#15171c,#eef0f4);--muted:light-dark(#585d6b,#a3a8b5);
-  --rule:light-dark(#e2e4ea,#2b2e37);--panel:light-dark(#f4f5f8,#1c1f26);
-  --l1:#2348d8;--l2:#e03a2f;--l3:#f0b400;--station:light-dark(#ffffff,#15171c)}
+  --bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#101216,#f1f2f5);--muted:light-dark(#5b6270,#a2a8b5);
+  --line:light-dark(#e6e8ee,#262a33);--soft:light-dark(#f3f4f8,#171a21);--accent:light-dark(#3d3df5,#9191ff);
+  --on-accent:light-dark(#ffffff,#0f1115);--mark:#ffd43b;--shadow:light-dark(0 18px 40px -18px rgba(20,22,40,.35),0 18px 40px -18px rgba(0,0,0,.8))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
-.top .me{font-weight:800;margin-right:auto;text-decoration:none}
-.top nav{display:flex;gap:4px;flex-wrap:wrap}
-.top nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
-.top nav a:hover{background:var(--panel)}
-.lang{display:flex;border:1px solid var(--rule);border-radius:999px;padding:3px}
-.lang button{font:inherit;font-weight:600;font-size:14px;border:0;background:none;color:var(--muted);padding:8px 12px;border-radius:999px;cursor:pointer;min-height:36px}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-:focus-visible{outline:3px solid var(--l1);outline-offset:2px}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(48px,7vw,96px) 0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
 
-.hero h1{font-size:clamp(40px,7vw,76px);line-height:1.02;margin:0 0 14px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-.hero .lead{font-size:clamp(18px,2vw,21px);max-width:62ch;margin:0 0 22px;color:var(--ink)}
-.hero .facts{color:var(--muted);margin:0 0 24px;display:flex;flex-wrap:wrap;gap:4px 22px;padding:0;list-style:none}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
-.btn.solid{background:var(--ink);color:var(--bg)}
-.btn svg{width:18px;height:18px;fill:currentColor}
-.mail{color:var(--muted);font-size:15px;margin-top:10px}
+/* Top bar */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+.logo{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none;letter-spacing:-.04em}
+.bar nav{display:flex;gap:2px;margin-left:8px;overflow-x:auto;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{flex:none;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:999px;color:var(--muted)}
+.bar nav a:hover{color:var(--ink);background:var(--soft)}
+.bar nav a.on{color:var(--ink);background:var(--soft)}
+.bar .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.lang{display:flex;background:var(--soft);border-radius:999px;padding:3px}
+.lang button{font:inherit;font-weight:700;font-size:14px;border:0;background:none;color:var(--muted);min-width:44px;min-height:38px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;border:0}
+.cta.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.cta.ghost:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.cta svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:720px){.bar nav{order:3;width:100%;margin:0 0 8px}.bar .hire{display:none}}
 
-.map{margin-top:clamp(24px,4vw,44px);border:1px solid var(--rule);border-radius:18px;background:var(--panel);overflow-x:auto}
-.map svg{display:block;width:100%;min-width:780px;height:auto}
-.map .ln{fill:none;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
-.map .st circle{fill:var(--station);stroke-width:6}
-.map .st text{fill:var(--ink);font:600 15px Overpass,sans-serif}
-.map .st:hover circle,.map .st:focus circle{r:13}
-.map .hub rect{fill:var(--station);stroke:var(--ink);stroke-width:5}
-.map .hub text{fill:var(--ink);font:800 17px Overpass,sans-serif}
-@media (prefers-reduced-motion:no-preference){.map .ln{stroke-dasharray:1800;stroke-dashoffset:1800;animation:draw 1.6s ease-out forwards}.map .ln.b{animation-delay:.25s}.map .ln.c{animation-delay:.5s}}
-@keyframes draw{to{stroke-dashoffset:0}}
-.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 4px 0;padding:0;list-style:none;font-weight:600;font-size:15px}
-.legend a{text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+/* Hero */
+.hero{padding-top:clamp(40px,6vw,80px)}
+.hello{display:inline-flex;align-items:center;gap:10px;font-weight:500;color:var(--muted);margin:0 0 18px}
+.hello i{width:10px;height:10px;border-radius:50%;background:var(--mark);box-shadow:0 0 0 4px color-mix(in srgb,var(--mark) 30%,transparent)}
+.hero h1{font-size:clamp(44px,8.4vw,104px);line-height:.98;letter-spacing:-.035em;margin:0 0 22px;font-weight:800;text-wrap:balance}
+.hero .lead{font-size:clamp(19px,2.1vw,23px);line-height:1.45;max-width:46ch;margin:0 0 28px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:10px}
+.hero{overflow:clip}
+.fan{position:relative;aspect-ratio:1/.36;margin-top:clamp(36px,5vw,64px)}
+.fan figure{position:absolute;top:0;left:27%;width:46%;margin:0;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--soft);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.fan figure img{aspect-ratio:16/10;width:100%;object-fit:cover}
+.fan figure:nth-child(1){z-index:1}
+.fan figure:nth-child(2){z-index:3}
+.fan figure:nth-child(3){z-index:2}
+.fan.open figure:nth-child(1){transform:translateX(-56%) translateY(5%) rotate(-5deg)}
+.fan.open figure:nth-child(3){transform:translateX(56%) translateY(5%) rotate(5deg)}
+.fan figure:hover{z-index:4}
+@media(prefers-reduced-motion:reduce){.fan figure{transition:none}html{scroll-behavior:auto}}
 
-.badge{display:inline-grid;place-items:center;min-width:38px;height:30px;padding:0 8px;border-radius:7px;color:#fff;font-weight:800;font-size:15px}
-.b1{background:var(--l1)}.b2{background:var(--l2)}.b3{background:var(--l3);color:#15171c}
-.line-head{display:flex;align-items:center;gap:14px;margin:0 0 6px}
-.line-head h2{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0;font-weight:800}
-.line-intro{color:var(--muted);max-width:62ch;margin:0 0 28px}
+/* Projects */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
+h2{font-size:clamp(34px,4.6vw,52px);line-height:1.03;letter-spacing:-.025em;margin:0;font-weight:800}
+.sub{color:var(--muted);margin:8px 0 0;max-width:60ch}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:inherit;font-weight:700;font-size:15px;border:0;cursor:pointer;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filters button span{opacity:.6;font-weight:500;margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:22px;margin:0;padding:0;list-style:none}
+.card{position:relative;display:flex;flex-direction:column;border-radius:20px;background:var(--soft);overflow:hidden;border:1px solid var(--line);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card img{aspect-ratio:16/10;width:100%;object-fit:cover;border-bottom:1px solid var(--line)}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.card h3 button{all:unset;cursor:pointer}
+.card h3 button::after{content:"";position:absolute;inset:0;border-radius:20px}
+.card h3 button:focus-visible::after{outline:3px solid var(--accent);outline-offset:-3px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:8px 0 0;list-style:none}
+.chips li{font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.flag{position:absolute;top:12px;left:12px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.flag.live{background:var(--mark);color:#101216}
 
-.rail{list-style:none;margin:0;padding:0 0 0 34px;position:relative}
-.rail::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:8px;border-radius:4px;background:var(--c)}
-.stop{position:relative;padding:0 0 34px}
-.stop::before{content:"";position:absolute;left:-34px;top:6px;width:26px;height:26px;border-radius:50%;background:var(--station);border:6px solid var(--c)}
-.stop h3{font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0 0 4px;font-weight:800}
-.meta{color:var(--muted);font-size:15px;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 14px}
-.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--rule);color:var(--ink)}
-.stop p{margin:0 0 10px;max-width:70ch}
-.part{background:var(--panel);border-radius:12px;padding:12px 16px;max-width:72ch;margin:0 0 12px}
-.part b{display:block;font-size:14px;color:var(--muted);font-weight:600}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
-.tags li{font-size:13px;font-weight:600;padding:3px 10px;border-radius:6px;border:1px solid var(--rule)}
-.links{display:flex;flex-wrap:wrap;gap:8px 18px}
-.links a{font-weight:600;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--c);min-height:44px;display:inline-flex;align-items:center}
-#l1 .rail,#l1{--c:var(--l1)}#l2 .rail,#l2{--c:var(--l2)}#l3 .rail,#l3{--c:var(--l3)}
-.band.alt{background:var(--panel)}
-.band.alt .part,.band.alt .chip{background:var(--bg)}
+/* Dialog */
+dialog{width:min(860px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:auto}
+dialog::backdrop{background:rgba(10,12,20,.55);backdrop-filter:blur(3px)}
+dialog img{aspect-ratio:16/10;width:100%;object-fit:cover}
+dialog .in{padding:24px clamp(20px,4vw,36px) 32px}
+dialog h3{font-size:clamp(28px,4vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px}
+dialog .meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+dialog .meta li{font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--soft)}
+dialog p{margin:0 0 14px;max-width:68ch}
+.part{border-left:4px solid var(--accent);padding:4px 0 4px 16px;margin:18px 0}
+.part b{display:block;font-size:14px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+dialog .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.close{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font:700 22px/1 inherit;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px}
-.skills dl{margin:0;display:grid;gap:14px}
-.skills dt{font-weight:800}
-.skills dd{margin:0;color:var(--muted)}
-.time{list-style:none;margin:0;padding:0 0 0 34px;position:relative}
-.time::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:8px;border-radius:4px;background:var(--ink)}
-.time li{position:relative;padding:0 0 22px}
-.time li::before{content:"";position:absolute;left:-34px;top:5px;width:26px;height:26px;border-radius:50%;background:var(--station);border:6px solid var(--ink)}
+/* About */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.about .intro{font-size:clamp(19px,2vw,22px);line-height:1.5;margin:18px 0 0}
+.time{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}
+.time li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px}
 .time .when{font-weight:800}
-.time .what{display:block}
 .time .where{display:block;color:var(--muted);font-size:15px}
-h2.plain{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 22px;font-weight:800}
-footer{border-top:1px solid var(--rule);color:var(--muted);font-size:15px}
+.skills{display:grid;gap:18px;margin:0}
+.skills dt{font-weight:800;margin-bottom:6px}
+.skills dd{margin:0}
+.skills ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.skills li{font-size:15px;padding:5px 12px;border-radius:999px;background:var(--soft)}
+
+/* Contact */
+.contact{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(32px,6vw,72px);display:grid;gap:18px}
+.contact h2{font-size:clamp(36px,6vw,72px)}
+.contact p{margin:0;max-width:52ch;font-size:19px;opacity:.85}
+.contact .mail{font-size:clamp(22px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;text-decoration:none;overflow-wrap:anywhere}
+.contact .mail:hover{text-decoration:underline;text-decoration-color:var(--mark);text-underline-offset:6px}
+.contact .actions{display:flex;flex-wrap:wrap;gap:10px}
+.contact .cta.ghost{color:var(--bg);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--bg) 35%,transparent)}
+footer{color:var(--muted);font-size:15px;padding:28px 0 40px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media(max-width:600px){.top nav{display:none}.hero .facts{gap:2px 14px}}
 </style>
 </head>
 <body>
-<header class="top">
+<header class="bar">
   <div class="wrap">
-    <a class="me" href="#top">Marc Fernández</a>
+    <a class="logo" href="#top" aria-label="Marc Fernández, home">MF</a>
     <nav aria-label="Sections">
-      <a href="#l1" data-i="navData">Data &amp; AI</a>
-      <a href="#l2" data-i="navSoft">Software</a>
-      <a href="#l3" data-i="navSide">Side projects</a>
+      <a href="#projects" data-i="navProjects">Projects</a>
       <a href="#about" data-i="navAbout">About</a>
       <a href="#contact" data-i="navContact">Contact</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <a class="cta hire" href="#contact" data-i="hire">Get in touch</a>
     </div>
   </div>
 </header>
 
 <main id="top">
-<section class="band hero">
-  <div class="wrap">
-    <h1>Marc Fernández</h1>
-    <p class="lead" data-i="lead">Junior software developer. I build things end to end: data pipelines and machine-learning models in Python, Android apps and Spring Boot APIs.</p>
-    <ul class="facts">
-      <li data-i="fact1">Barcelona, Spain</li>
-      <li data-i="fact2">Master's in AI &amp; Big Data at Stucom (in progress)</li>
-      <li data-i="fact3">Open to junior roles</li>
-    </ul>
-    <div class="btns">
-      <a class="btn solid" href="https://www.linkedin.com/in/marcfdz/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4z"/></svg>LinkedIn</a>
-      <a class="btn" href="https://github.com/marcfg2002"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.38-3.88-1.38-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
-      <a class="btn" href="mailto:marcfg2002@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.85-8 5-8-5V17h16z"/></svg><span data-i="email">Email</span></a>
+  <section class="hero">
+    <div class="wrap">
+      <p class="hello"><i aria-hidden="true"></i><span data-i="hello">Open to junior roles in Barcelona or remote</span></p>
+      <h1>Marc Fernández</h1>
+      <p class="lead" data-i="lead">I build software end to end: data pipelines and machine-learning models in Python, Android apps and Spring Boot back ends.</p>
+      <div class="actions">
+        <a class="cta" href="#projects" data-i="seeWork">See my work</a>
+        <a class="cta ghost" href="https://www.linkedin.com/in/marcfdz/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4z"/></svg>LinkedIn</a>
+        <a class="cta ghost" href="https://github.com/marcfg2002"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.38-3.88-1.38-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+      </div>
+      <div class="fan" id="fan" aria-hidden="true">
+        <figure><img src="img/cpd.webp" alt="" width="1200" height="750"></figure>
+        <figure><img src="img/delivery.webp" alt="" width="1200" height="750"></figure>
+        <figure><img src="img/alba.webp" alt="" width="1200" height="750"></figure>
+      </div>
     </div>
-    <p class="mail">marcfg2002@gmail.com</p>
+  </section>
 
-    <div class="map">
-      <svg viewBox="0 0 1200 440" role="img" aria-labelledby="mapTitle">
-        <title id="mapTitle">Project map: three lines (data and AI, software, side projects) meeting at one interchange</title>
-        <path class="ln a" stroke="var(--l1)" d="M40 100 H480 L600 220"/>
-        <path class="ln b" stroke="var(--l2)" d="M40 340 H480 L600 220 L720 100 H1160"/>
-        <path class="ln c" stroke="var(--l3)" d="M600 220 L720 340 H1160"/>
-        <g id="stations"></g>
-        <g class="hub">
-          <rect x="510" y="192" width="180" height="56" rx="28"/>
-          <text x="600" y="227" text-anchor="middle">Marc</text>
-        </g>
-      </svg>
+  <section class="band" id="projects">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2 data-i="projTitle">Projects</h2>
+          <p class="sub" data-i="projSub">Open any project to see what it does, what I built and the code.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+      </div>
+      <ul class="grid" id="grid"></ul>
     </div>
-    <ul class="legend">
-      <li><a href="#l1"><span class="badge b1">L1</span><span data-i="navData">Data &amp; AI</span></a></li>
-      <li><a href="#l2"><span class="badge b2">L2</span><span data-i="navSoft">Software</span></a></li>
-      <li><a href="#l3"><span class="badge b3">L3</span><span data-i="navSide">Side projects</span></a></li>
-    </ul>
-  </div>
-</section>
+  </section>
 
-<section class="band alt" id="l1">
-  <div class="wrap">
-    <div class="line-head"><span class="badge b1">L1</span><h2 data-i="l1title">Data &amp; AI</h2></div>
-    <p class="line-intro" data-i="l1intro">Projects from my Master's in AI &amp; Big Data: real public data, clean pipelines, tested code and models evaluated properly.</p>
-    <ol class="rail" data-line="l1"></ol>
-  </div>
-</section>
-
-<section class="band" id="l2">
-  <div class="wrap">
-    <div class="line-head"><span class="badge b2">L2</span><h2 data-i="l2title">Software</h2></div>
-    <p class="line-intro" data-i="l2intro">Apps and back ends from my degree in Multiplatform App Development: Android, Spring Boot, Unity and team work.</p>
-    <ol class="rail" data-line="l2"></ol>
-  </div>
-</section>
-
-<section class="band alt" id="l3">
-  <div class="wrap">
-    <div class="line-head"><span class="badge b3">L3</span><h2 data-i="l3title">Side projects</h2></div>
-    <p class="line-intro" data-i="l3intro">Small games I make in my free time. They're live, so you can play them right now.</p>
-    <ol class="rail" data-line="l3"></ol>
-  </div>
-</section>
-
-<section class="band" id="about">
-  <div class="wrap grid2">
-    <div>
-      <h2 class="plain" data-i="eduTitle">Education &amp; experience</h2>
-      <ol class="time" id="timeline"></ol>
+  <section class="band" id="about" style="padding-top:0">
+    <div class="wrap about">
+      <div>
+        <h2 data-i="aboutTitle">About me</h2>
+        <p class="intro" data-i="aboutText">I'm a developer from Terrassa (Barcelona). I finished my degree in Multiplatform App Development in 2026 and I'm now doing a Master's in AI & Big Data. I like taking a project from the raw data or the first screen all the way to something people can actually use.</p>
+        <ol class="time" id="timeline"></ol>
+      </div>
+      <dl class="skills" id="skills"></dl>
     </div>
-    <div class="skills">
-      <h2 class="plain" data-i="skillsTitle">Skills</h2>
-      <dl id="skills"></dl>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="band alt" id="contact">
-  <div class="wrap">
-    <h2 class="plain" data-i="contactTitle">Let's talk</h2>
-    <p class="line-intro" data-i="contactText">I'm looking for a junior role in software, data or AI in the Barcelona area or remote. The quickest way to reach me is LinkedIn or email.</p>
-    <div class="btns">
-      <a class="btn solid" href="https://www.linkedin.com/in/marcfdz/">LinkedIn</a>
-      <a class="btn" href="mailto:marcfg2002@gmail.com">marcfg2002@gmail.com</a>
-      <a class="btn" href="https://github.com/marcfg2002">GitHub</a>
+  <section class="band" id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact">
+        <h2 data-i="contactTitle">Let's build something</h2>
+        <p data-i="contactText">I'm looking for a junior role in software, data or AI. Write to me and I'll get back to you quickly.</p>
+        <a class="mail" href="mailto:marcfg2002@gmail.com">marcfg2002@gmail.com</a>
+        <div class="actions">
+          <a class="cta" href="https://www.linkedin.com/in/marcfdz/">LinkedIn</a>
+          <a class="cta ghost" href="https://github.com/marcfg2002">GitHub</a>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 </main>
 
-<footer class="band">
+<footer>
   <div class="wrap">
     <span>© 2026 Marc Fernández González</span>
-    <span data-i="footer">Hand-built page, no frameworks. Hosted on GitHub Pages.</span>
+    <span data-i="footer">Hand-coded, no frameworks.</span>
   </div>
 </footer>
+
+<dialog id="detail" aria-labelledby="dTitle">
+  <button class="close" type="button" id="close" aria-label="Close">×</button>
+  <div id="dBody"></div>
+</dialog>
 
 <script>
 {
 const T = {
-  en: {
-    navData:"Data & AI", navSoft:"Software", navSide:"Side projects", navAbout:"About", navContact:"Contact",
-    lead:"Junior software developer. I build things end to end: data pipelines and machine-learning models in Python, Android apps and Spring Boot APIs.",
-    fact1:"Barcelona, Spain", fact2:"Master's in AI & Big Data at Stucom (in progress)", fact3:"Open to junior roles", email:"Email",
-    l1title:"Data & AI", l1intro:"Projects from my Master's in AI & Big Data: real public data, clean pipelines, tested code and models evaluated properly.",
-    l2title:"Software", l2intro:"Apps and back ends from my degree in Multiplatform App Development: Android, Spring Boot, Unity and team work.",
-    l3title:"Side projects", l3intro:"Small games I make in my free time. They're live, so you can play them right now.",
-    eduTitle:"Education & experience", skillsTitle:"Skills", contactTitle:"Let's talk",
-    contactText:"I'm looking for a junior role in software, data or AI in the Barcelona area or remote. The quickest way to reach me is LinkedIn or email.",
-    footer:"Hand-built page, no frameworks. Hosted on GitHub Pages.",
-    myPart:"My part", code:"Code", play:"Play it", app:"Frontend", api:"Backend", progress:"In progress", team:"Team of", solo:"Solo project", playstore:"Google Play"
-  },
-  es: {
-    navData:"Datos e IA", navSoft:"Software", navSide:"Proyectos personales", navAbout:"Sobre mí", navContact:"Contacto",
-    lead:"Desarrollador de software junior. Construyo proyectos de principio a fin: pipelines de datos y modelos de machine learning en Python, apps Android y APIs con Spring Boot.",
-    fact1:"Barcelona", fact2:"Máster en IA y Big Data en Stucom (en curso)", fact3:"Busco un puesto junior", email:"Email",
-    l1title:"Datos e IA", l1intro:"Proyectos del máster en IA y Big Data: datos públicos reales, pipelines limpios, código con tests y modelos bien evaluados.",
-    l2title:"Software", l2intro:"Apps y backends del grado de Desarrollo de Aplicaciones Multiplataforma: Android, Spring Boot, Unity y trabajo en equipo.",
-    l3title:"Proyectos personales", l3intro:"Juegos pequeños que hago en mi tiempo libre. Están publicados y se pueden jugar ahora mismo.",
-    eduTitle:"Formación y experiencia", skillsTitle:"Tecnologías", contactTitle:"Hablemos",
-    contactText:"Busco un puesto junior de software, datos o IA en la zona de Barcelona o en remoto. La forma más rápida de contactarme es LinkedIn o el email.",
-    footer:"Página hecha a mano, sin frameworks. Alojada en GitHub Pages.",
-    myPart:"Mi parte", code:"Código", play:"Jugar", app:"Frontend", api:"Backend", progress:"En curso", team:"Equipo de", solo:"Proyecto individual", playstore:"Google Play"
-  }
+  en:{navProjects:"Projects",navAbout:"About",navContact:"Contact",hire:"Get in touch",hello:"Open to junior roles in Barcelona or remote",
+    lead:"I build software end to end: data pipelines and machine-learning models in Python, Android apps and Spring Boot back ends.",
+    seeWork:"See my work",projTitle:"Projects",projSub:"Open any project to see what it does, what I built and the code.",
+    aboutTitle:"About me",aboutText:"I'm a developer from Terrassa (Barcelona). I finished my degree in Multiplatform App Development in 2026 and I'm now doing a Master's in AI & Big Data. I like taking a project from the raw data or the first screen all the way to something people can actually use.",
+    contactTitle:"Let's build something",contactText:"I'm looking for a junior role in software, data or AI. Write to me and I'll get back to you quickly.",
+    footer:"Hand-coded, no frameworks.",all:"All",data:"Data & AI",apps:"Apps & back end",games:"Games",
+    team:"Team of",solo:"Solo",progress:"In progress",playable:"Playable",myPart:"My part",code:"Code",play:"Play it",app:"App code",api:"API code",close:"Close"},
+  es:{navProjects:"Proyectos",navAbout:"Sobre mí",navContact:"Contacto",hire:"Contactar",hello:"Busco un puesto junior en Barcelona o en remoto",
+    lead:"Construyo software de principio a fin: pipelines de datos y modelos de machine learning en Python, apps Android y backends con Spring Boot.",
+    seeWork:"Ver proyectos",projTitle:"Proyectos",projSub:"Abre cualquier proyecto para ver qué hace, qué parte hice yo y el código.",
+    aboutTitle:"Sobre mí",aboutText:"Soy desarrollador de Terrassa (Barcelona). Terminé el grado de Desarrollo de Aplicaciones Multiplataforma en 2026 y ahora estoy haciendo un máster en IA y Big Data. Me gusta llevar un proyecto desde los datos en bruto o la primera pantalla hasta algo que la gente pueda usar de verdad.",
+    contactTitle:"Construyamos algo",contactText:"Busco un puesto junior de software, datos o IA. Escríbeme y te contesto rápido.",
+    footer:"Hecha a mano, sin frameworks.",all:"Todos",data:"Datos e IA",apps:"Apps y backend",games:"Juegos",
+    team:"Equipo de",solo:"Individual",progress:"En curso",playable:"Se puede jugar",myPart:"Mi parte",code:"Código",play:"Jugar",app:"Código de la app",api:"Código de la API",close:"Cerrar"}
 };
 
 const P = [
-  {id:"cpd", line:"l1", name:"CPD Site Optimizer", team:3, progress:true, x:120, y:100, pos:"above",
-   en:"Big Data platform that evaluates where in Spain it makes sense to build a data center, crossing energy, climate, water, demographic, economic and infrastructure data for every municipality. Bronze, Silver and Gold layers with Parquet and DuckDB, a viability classifier and a municipality ranking in a Streamlit dashboard.",
-   es:"Plataforma Big Data que evalúa en qué municipios de España tiene sentido construir un centro de datos, cruzando datos de energía, clima, agua, población, economía e infraestructuras. Capas Bronze, Silver y Gold con Parquet y DuckDB, un clasificador de viabilidad y un ranking de municipios en un dashboard de Streamlit.",
-   partEn:"Data ingestion from public sources into the Bronze layer (INE, SEPE, REE, AEMET and Open-Meteo, OpenStreetMap, PeeringDB, seismicity), data cleaning for the model, the train/validation/test split and the technical documentation.",
-   partEs:"La ingesta de las fuentes públicas a la capa Bronze (INE, SEPE, REE, AEMET y Open-Meteo, OpenStreetMap, PeeringDB, sismicidad), la limpieza de datos para el modelo, la partición entrenamiento/validación/test y la documentación técnica.",
-   tags:["Python","pandas","DuckDB","scikit-learn","Streamlit","Plotly"], links:[["code","https://github.com/Kiddgoby/CPD-Site-Optimizer"]]},
-  {id:"delivery", line:"l1", name:"IA Delivery Routes", team:3, progress:true, x:280, y:100, pos:"above",
-   en:"Delivery planning for perishable goods: the shortest routes from Mataró to customers in Spain, Portugal and Andorra and the smallest truck fleet that delivers every order before it expires. It's a vehicle-routing problem with capacity and time windows, solved with OR-Tools on real road distances, with 182 automated tests.",
-   es:"Planificación de reparto de productos perecederos: las rutas más cortas desde Mataró a clientes de España, Portugal y Andorra y la flota mínima de camiones para entregar cada pedido antes de que caduque. Es un problema de rutas con capacidad y ventanas de tiempo, resuelto con OR-Tools sobre distancias reales por carretera, con 182 tests automáticos.",
-   partEn:"Loading the MySQL database, the road-distance matrix with OSRM, and the Streamlit simulator connected to the route optimiser.",
-   partEs:"La carga de la base de datos MySQL, la matriz de distancias por carretera con OSRM y el simulador en Streamlit conectado al optimizador de rutas.",
-   tags:["Python","OR-Tools","OSRM","pandas","Streamlit","pytest"], links:[["code","https://github.com/marcfg2002/IA-Delivery-Routes"]]},
-  {id:"imdb", line:"l1", name:"IMDb Score Predictor", team:0, x:430, y:100, pos:"above",
-   en:"Predicts a film's IMDb rating from its metadata and compares a decision tree, a random forest, an MLP neural network and a rule-based expert system, evaluated with MAE, R² and out-of-bag score on held-out data.",
-   es:"Predice la nota IMDb de una película a partir de sus metadatos y compara un árbol de decisión, un random forest, una red neuronal MLP y un sistema experto de reglas, evaluados con MAE, R² y score out-of-bag sobre datos reservados.",
-   tags:["Python","scikit-learn","pandas","Streamlit"], links:[["code","https://github.com/marcfg2002/IMDB-SCORE-PREDICTOR"]]},
-
-  {id:"roap", line:"l2", name:"ROAP ERP", team:3, x:150, y:340, pos:"below",
-   en:"Web ERP for a clothing company: users and modules, customer orders with shipments and returns, supplier orders and inventory, with role-based access for each department.",
-   es:"ERP web para una empresa de ropa: usuarios y módulos, pedidos de clientes con envíos y devoluciones, encargos a proveedores e inventario, con acceso por roles para cada departamento.",
-   partEn:"The supplier-orders module (orders, garments and categories). In 2026 I upgraded it to Spring Boot 3.5, fixed its security and added the inventory and password-recovery features.",
-   partEs:"El módulo de encargos a proveedores (encargos, prendas y categorías). En 2026 lo actualicé a Spring Boot 3.5, arreglé su seguridad y añadí el inventario y la recuperación de contraseña.",
-   tags:["Java","Spring Boot","Spring Security","Thymeleaf","MySQL"], links:[["code","https://github.com/marcfg2002/roapOK"]]},
-  {id:"bergants", line:"l2", name:"Bergants", team:-1, x:330, y:340, pos:"below",
-   en:"Android app for a colla castellera, published on Google Play: rehearsals and performances with attendance, coach seats and car-sharing, members, news and alerts, with admin and member roles. Updated in 2026 to the current Android SDK.",
-   es:"App Android para una colla castellera, publicada en Google Play: ensayos y actuaciones con asistencia, plazas de autocar y coches compartidos, miembros, noticias y avisos, con roles de administrador y miembro. Actualizada en 2026 al SDK actual de Android.",
-   tags:["Kotlin","Android","Firebase","Firestore"], links:[["code","https://github.com/marcfg2002/AppBergans"],["playstore","https://play.google.com/store/apps/details?id=cat.copernic.bergants"]]},
-  {id:"room404", line:"l2", name:"Room 404", team:3, x:790, y:100, pos:"above",
-   en:"Final DAM project: a mobile experience that turns your phone into a fictional operating system, mixing story, puzzles and hardware mechanics like the accelerometer and the charger.",
-   es:"Proyecto final de DAM: una experiencia móvil que convierte tu teléfono en un sistema operativo ficticio, mezclando historia, puzzles y mecánicas de hardware como el acelerómetro y el cargador.",
-   partEn:"The fake OS and system-update screens (accelerometer and charger mechanics), login and registration, and moving the app's logic into ViewModels. In the API: Google login, JWT sessions, BCrypt password hashing and the ranking.",
-   partEs:"El sistema operativo falso y la pantalla de actualización (mecánicas de acelerómetro y cargador), el login y el registro, y el paso de la lógica a ViewModels. En la API: login con Google, sesiones JWT, cifrado de contraseñas con BCrypt y el ranking.",
-   tags:["Kotlin","Jetpack Compose","Spring Boot","JWT"], links:[["app","https://github.com/EricRodriguezRojo/Cocky_Camel_Room404_FE"],["api","https://github.com/EricRodriguezRojo/Cocky_Camel_Room404_BE"]]},
-  {id:"hospital", line:"l2", name:"Hospital Nurse App", team:3, x:950, y:100, pos:"above",
-   en:"Android app and REST API to manage a hospital's nursing staff: login and registration, a searchable nurse directory and profiles, with a shared cloud database and continuous integration.",
-   es:"App Android y API REST para gestionar el personal de enfermería de un hospital: login y registro, directorio de enfermeras con búsqueda y perfiles, con base de datos compartida en la nube e integración continua.",
-   partEn:"The nurse REST API (create, read, update, delete and login), the GitHub Actions pipeline, and the login, registration, search and nurse-list screens in the app.",
-   partEs:"La API REST de enfermeras (alta, consulta, edición, baja y login), el pipeline de GitHub Actions y las pantallas de login, registro, búsqueda y lista de enfermeras de la app.",
-   tags:["Kotlin","Jetpack Compose","Retrofit","Spring Boot","GitHub Actions"], links:[["app","https://github.com/EricRodriguezRojo/Cocky_Camel_FE"],["api","https://github.com/EricRodriguezRojo/Cocky_Camel_Hospital"]]},
-  {id:"dragon", line:"l2", name:"Dragon Gold Run", team:0, x:1110, y:100, pos:"above", anchor:"end",
-   en:"2D platformer made with Unity: collect gold, stomp enemies and dodge a dragon. It has accounts, cloud saves and a global ranking through a PHP and MySQL API, plus a one-against-one race over the local network.",
-   es:"Plataformas 2D hecho con Unity: recoge oro, aplasta enemigos y esquiva a un dragón. Tiene cuentas, partidas guardadas en la nube y ranking global mediante una API en PHP y MySQL, y una carrera uno contra uno en red local.",
-   tags:["Unity","C#","Unity Transport","PHP","MySQL"], links:[["code","https://github.com/marcfg2002/DragonGoldRun"]]},
-
-  {id:"alba", line:"l3", name:"Alba no contesta", team:0, x:790, y:340, pos:"below",
-   en:"Investigation game: a photography student has been missing for six days. Dig through her laptop, question eight suspects across nine chapters and connect the clues.",
-   es:"Juego de investigación: una estudiante de fotografía lleva seis días desaparecida. Revisa su portátil, interroga a ocho sospechosos en nueve capítulos y conecta las pistas.",
-   tags:["HTML","CSS","JavaScript"], links:[["play","https://marcfg2002.github.io/alba-no-contesta/"],["code","https://github.com/marcfg2002/alba-no-contesta"]]},
-  {id:"mansion", line:"l3", name:"Mansión Medianoche", team:0, x:950, y:340, pos:"above",
-   en:"Logic-deduction detective puzzles with chapters, a daily case and achievements. It installs on your phone like an app.",
-   es:"Puzzles de deducción con capítulos, un caso diario y logros. Se instala en el móvil como una app.",
-   tags:["JavaScript","PWA"], links:[["play","https://marcfg2002.github.io/mansion-medianoche/"],["code","https://github.com/marcfg2002/mansion-medianoche"]]},
-  {id:"fogones", line:"l3", name:"Guerra de Fogones", team:0, x:1110, y:340, pos:"below", anchor:"end",
-   en:"3D restaurant idle game: upgrade your kitchen, hire staff and beat the rival restaurants on price.",
-   es:"Juego idle de restaurantes en 3D: mejora tu cocina, contrata personal y gana a los restaurantes rivales en precio.",
-   tags:["JavaScript","Three.js","PWA"], links:[["play","https://marcfg2002.github.io/guerra-de-fogones/"],["code","https://github.com/marcfg2002/guerra-de-fogones"]]}
+ {id:"cpd",cat:"data",name:"CPD Site Optimizer",team:3,progress:true,tags:["Python","DuckDB","scikit-learn","Streamlit"],
+  sumEn:"Where in Spain does it make sense to build a data center? A Big Data platform that answers it for every municipality.",
+  sumEs:"¿Dónde de España tiene sentido construir un centro de datos? Una plataforma Big Data que lo responde para cada municipio.",
+  en:"It crosses energy, climate, water, population, economy and infrastructure data from public sources for every municipality in Spain. The data goes through Bronze, Silver and Gold layers with Parquet and DuckDB, and a viability classifier produces a municipality ranking that you can explore in a Streamlit dashboard. More than 100 automated tests.",
+  es:"Cruza datos públicos de energía, clima, agua, población, economía e infraestructuras de todos los municipios de España. Los datos pasan por capas Bronze, Silver y Gold con Parquet y DuckDB, y un clasificador de viabilidad genera un ranking de municipios que se explora en un dashboard de Streamlit. Más de 100 tests automáticos.",
+  partEn:"Data ingestion from public sources into the Bronze layer (INE, SEPE, REE, AEMET and Open-Meteo, OpenStreetMap, PeeringDB, seismicity), data cleaning for the model, the train/validation/test split and the technical documentation.",
+  partEs:"La ingesta de las fuentes públicas a la capa Bronze (INE, SEPE, REE, AEMET y Open-Meteo, OpenStreetMap, PeeringDB, sismicidad), la limpieza de datos para el modelo, la partición entrenamiento/validación/test y la documentación técnica.",
+  allTags:["Python","pandas","DuckDB","Parquet","scikit-learn","Streamlit","Plotly","pytest"],links:[["code","https://github.com/Kiddgoby/CPD-Site-Optimizer"]]},
+ {id:"delivery",cat:"data",name:"IA Delivery Routes",team:3,progress:true,tags:["Python","OR-Tools","OSRM","Streamlit"],
+  sumEn:"The smallest truck fleet that delivers every perishable order on time, on real road distances.",
+  sumEs:"La flota mínima de camiones para entregar cada pedido perecedero a tiempo, con distancias reales por carretera.",
+  en:"Delivery planning for a food company in Mataró with customers in Spain, Portugal and Andorra. It's a vehicle-routing problem with capacity and time windows, solved with OR-Tools on a real road-distance matrix. A Streamlit simulator lets you change the fleet and see the routes on a map. 182 automated tests.",
+  es:"Planificación de reparto para una empresa de Mataró con clientes en España, Portugal y Andorra. Es un problema de rutas con capacidad y ventanas de tiempo, resuelto con OR-Tools sobre una matriz real de distancias por carretera. Un simulador en Streamlit permite cambiar la flota y ver las rutas en el mapa. 182 tests automáticos.",
+  partEn:"Loading the MySQL database, the road-distance matrix with OSRM, and the Streamlit simulator connected to the route optimiser.",
+  partEs:"La carga de la base de datos MySQL, la matriz de distancias por carretera con OSRM y el simulador en Streamlit conectado al optimizador de rutas.",
+  allTags:["Python","OR-Tools","OSRM","pandas","Streamlit","Folium","pytest"],links:[["code","https://github.com/marcfg2002/IA-Delivery-Routes"]]},
+ {id:"imdb",cat:"data",name:"IMDb Score Predictor",team:0,tags:["Python","scikit-learn","Streamlit"],
+  sumEn:"Predicts a film's IMDb rating and compares four different approaches side by side.",
+  sumEs:"Predice la nota IMDb de una película y compara cuatro enfoques distintos.",
+  en:"Predicts a film's IMDb rating from its metadata with a decision tree, a random forest and an MLP neural network, and compares them with a rule-based expert system. Everything is evaluated on held-out data with MAE, R² and out-of-bag score, plus a robustness test on films with few votes.",
+  es:"Predice la nota IMDb de una película a partir de sus metadatos con un árbol de decisión, un random forest y una red neuronal MLP, y los compara con un sistema experto de reglas. Todo se evalúa sobre datos reservados con MAE, R² y score out-of-bag, más una prueba de robustez con películas de pocos votos.",
+  allTags:["Python","scikit-learn","pandas","Streamlit","pytest"],links:[["code","https://github.com/marcfg2002/IMDB-SCORE-PREDICTOR"]]},
+ {id:"roap",cat:"apps",name:"ROAP ERP",team:3,tags:["Java","Spring Boot","Thymeleaf"],
+  sumEn:"Web ERP for a clothing company: orders, suppliers and inventory, with access by role.",
+  sumEs:"ERP web para una empresa de ropa: pedidos, proveedores e inventario, con acceso por roles.",
+  en:"Users and modules, customer orders with shipments and returns, supplier orders and an inventory with stock alerts and a movement history. Each department only sees its own part, through Spring Security roles.",
+  es:"Usuarios y módulos, pedidos de clientes con envíos y devoluciones, encargos a proveedores y un inventario con avisos de stock bajo e historial de movimientos. Cada departamento solo ve su parte, con roles de Spring Security.",
+  partEn:"The supplier-orders module (orders, garments and categories). In 2026 I upgraded it to Spring Boot 3.5, fixed its security and added the inventory and password-recovery features.",
+  partEs:"El módulo de encargos a proveedores (encargos, prendas y categorías). En 2026 lo actualicé a Spring Boot 3.5, arreglé su seguridad y añadí el inventario y la recuperación de contraseña.",
+  allTags:["Java","Spring Boot","Spring Security","JPA","Thymeleaf","MySQL"],links:[["code","https://github.com/marcfg2002/roapOK"]]},
+ {id:"bergants",cat:"apps",name:"Bergants",team:-1,tags:["Kotlin","Android","Firebase"],
+  sumEn:"Android app to run a colla castellera: rehearsals, attendance, transport and members.",
+  sumEs:"App Android para gestionar una colla castellera: ensayos, asistencia, transporte y miembros.",
+  en:"Rehearsals and performances with attendance and live counts, coach seats and car-sharing, a member directory, news and alerts, with admin and member roles. Admins see who is coming sorted by shoulder height to plan the towers. Updated in 2026 to the current Android SDK.",
+  es:"Ensayos y actuaciones con asistencia y recuento en directo, plazas de autocar y coches compartidos, directorio de miembros, noticias y avisos, con roles de administrador y miembro. El administrador ve quién viene ordenado por altura de hombros para montar los castells. Actualizada en 2026 al SDK actual de Android.",
+  allTags:["Kotlin","Android","Firebase Auth","Firestore","Navigation","Coroutines"],links:[["code","https://github.com/marcfg2002/AppBergans"]]},
+ {id:"room404",cat:"apps",name:"Room 404",team:3,tags:["Kotlin","Compose","Spring Boot"],
+  sumEn:"Your phone becomes a fictional operating system full of puzzles, using the real sensors.",
+  sumEs:"Tu móvil se convierte en un sistema operativo ficticio lleno de puzzles, usando los sensores reales.",
+  en:"Final project of my degree. A mobile experience that mixes story, puzzles and hardware mechanics like the accelerometer and the charger, with accounts, Google login and a ranking served by a Spring Boot API.",
+  es:"Proyecto final del grado. Una experiencia móvil que mezcla historia, puzzles y mecánicas de hardware como el acelerómetro y el cargador, con cuentas, login con Google y un ranking servido por una API en Spring Boot.",
+  partEn:"The fake OS and system-update screens (accelerometer and charger mechanics), login and registration, and moving the app's logic into ViewModels. In the API: Google login, JWT sessions, BCrypt password hashing and the ranking.",
+  partEs:"El sistema operativo falso y la pantalla de actualización (mecánicas de acelerómetro y cargador), el login y el registro, y el paso de la lógica a ViewModels. En la API: login con Google, sesiones JWT, cifrado de contraseñas con BCrypt y el ranking.",
+  allTags:["Kotlin","Jetpack Compose","Retrofit","Spring Boot","JWT","MySQL"],links:[["app","https://github.com/EricRodriguezRojo/Cocky_Camel_Room404_FE"],["api","https://github.com/EricRodriguezRojo/Cocky_Camel_Room404_BE"]]},
+ {id:"hospital",cat:"apps",name:"Hospital Nurse App",team:3,tags:["Kotlin","Spring Boot","CI"],
+  sumEn:"Android app and REST API to manage a hospital's nursing staff.",
+  sumEs:"App Android y API REST para gestionar el personal de enfermería de un hospital.",
+  en:"Login and registration, a searchable nurse directory and profiles, with a shared cloud database and a continuous-integration pipeline that runs the tests on every push.",
+  es:"Login y registro, un directorio de enfermeras con búsqueda y perfiles, con base de datos compartida en la nube y un pipeline de integración continua que ejecuta los tests en cada push.",
+  partEn:"The nurse REST API (create, read, update, delete and login), the GitHub Actions pipeline, and the login, registration, search and nurse-list screens in the app.",
+  partEs:"La API REST de enfermeras (alta, consulta, edición, baja y login), el pipeline de GitHub Actions y las pantallas de login, registro, búsqueda y lista de enfermeras.",
+  allTags:["Kotlin","Jetpack Compose","Retrofit","Spring Boot","MySQL","GitHub Actions"],links:[["app","https://github.com/EricRodriguezRojo/Cocky_Camel_FE"],["api","https://github.com/EricRodriguezRojo/Cocky_Camel_Hospital"]]},
+ {id:"dragon",cat:"games",name:"Dragon Gold Run",team:0,tags:["Unity","C#","Multiplayer"],
+  sumEn:"2D platformer with accounts, cloud saves, a ranking and a one-on-one LAN race.",
+  sumEs:"Plataformas 2D con cuentas, partidas en la nube, ranking y carrera uno contra uno en red local.",
+  en:"Collect gold, stomp enemies and dodge a dragon's fireballs. Accounts, cloud saves and a global ranking go through a PHP and MySQL API, and two players can race for 40 coins over the local network with Unity Transport.",
+  es:"Recoge oro, aplasta enemigos y esquiva las bolas de fuego de un dragón. Las cuentas, las partidas guardadas y el ranking global van por una API en PHP y MySQL, y dos jugadores pueden competir por 40 monedas en red local con Unity Transport.",
+  noteEn:"Image put together from the game's own sprites and backgrounds.",noteEs:"Imagen montada con los sprites y fondos del propio juego.",
+  allTags:["Unity","C#","Unity Transport","PHP","MySQL"],links:[["code","https://github.com/marcfg2002/DragonGoldRun"]]},
+ {id:"alba",cat:"games",name:"Alba no contesta",team:0,live:true,tags:["JavaScript","HTML","CSS"],
+  sumEn:"A missing-person mystery played from her laptop: eight suspects, nine chapters.",
+  sumEs:"Un caso de desaparición que se juega desde su portátil: ocho sospechosos, nueve capítulos.",
+  en:"A photography student has been missing for six days. Dig through her laptop, question the suspects and connect the clues to solve the case. Best with headphones.",
+  es:"Una estudiante de fotografía lleva seis días desaparecida. Revisa su portátil, interroga a los sospechosos y conecta las pistas para resolver el caso. Mejor con auriculares.",
+  allTags:["JavaScript","HTML","CSS"],links:[["play","https://marcfg2002.github.io/alba-no-contesta/"],["code","https://github.com/marcfg2002/alba-no-contesta"]]},
+ {id:"mansion",cat:"games",name:"Mansión Medianoche",team:0,live:true,tags:["JavaScript","PWA"],
+  sumEn:"Logic-deduction detective puzzles with a daily case. Installs like an app.",
+  sumEs:"Puzzles de deducción con un caso diario. Se instala como una app.",
+  en:"Work out where every suspect was from their statements. Chapters, a daily case, ranks and achievements, and it installs on your phone like an app.",
+  es:"Deduce dónde estaba cada sospechoso a partir de sus declaraciones. Capítulos, un caso diario, rangos y logros, y se instala en el móvil como una app.",
+  allTags:["JavaScript","PWA"],links:[["play","https://marcfg2002.github.io/mansion-medianoche/"],["code","https://github.com/marcfg2002/mansion-medianoche"]]},
+ {id:"fogones",cat:"games",name:"Guerra de Fogones",team:0,live:true,tags:["JavaScript","Three.js","PWA"],
+  sumEn:"3D restaurant idle game: grow your kitchen and beat the rivals on price.",
+  sumEs:"Juego idle de restaurantes en 3D: haz crecer tu cocina y gana a los rivales en precio.",
+  en:"Upgrade your kitchen, hire staff and compete with the rival restaurants on the same street by changing your prices. Made for the phone with Three.js.",
+  es:"Mejora tu cocina, contrata personal y compite con los restaurantes rivales de la misma calle cambiando tus precios. Pensado para el móvil, con Three.js.",
+  allTags:["JavaScript","Three.js","PWA"],links:[["play","https://marcfg2002.github.io/guerra-de-fogones/"],["code","https://github.com/marcfg2002/guerra-de-fogones"]]}
 ];
 
 const TIME = [
-  {when:"2026 – 2027", en:"Master's in Artificial Intelligence & Big Data", es:"Máster en Inteligencia Artificial y Big Data", whereEn:"Stucom Pelai, Barcelona. Official VET specialisation course, 600 hours", whereEs:"Stucom Pelai, Barcelona. Curso oficial de especialización de FP, 600 horas"},
-  {when:"2026", en:"Higher Technician in Multiplatform App Development (DAM)", es:"Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)", whereEn:"Stucom Pelai, Barcelona", whereEs:"Stucom Pelai, Barcelona"},
-  {when:"2023", en:"Programming internship", es:"Prácticas de programación", whereEn:"HTS Electronic, Filsum (Germany)", whereEs:"HTS Electronic, Filsum (Alemania)"}
+  {when:"2026 – 27",en:"Master's in AI & Big Data",es:"Máster en IA y Big Data",wEn:"Stucom Pelai, Barcelona. Official specialisation course, 600 hours, in progress",wEs:"Stucom Pelai, Barcelona. Curso oficial de especialización, 600 horas, en curso"},
+  {when:"2026",en:"Degree in Multiplatform App Development (DAM)",es:"Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)",wEn:"Stucom Pelai, Barcelona",wEs:"Stucom Pelai, Barcelona"},
+  {when:"2023",en:"Programming internship",es:"Prácticas de programación",wEn:"HTS Electronic, Filsum (Germany)",wEs:"HTS Electronic, Filsum (Alemania)"}
 ];
-
 const SKILLS = [
-  {en:"Languages", es:"Lenguajes", v:"Python, Java, Kotlin, C#, JavaScript, PHP, SQL"},
-  {en:"Data & AI", es:"Datos e IA", v:"pandas, scikit-learn, OR-Tools, DuckDB, Parquet, Streamlit, Plotly, Jupyter"},
-  {en:"Apps & back end", es:"Apps y backend", v:"Android (Jetpack Compose, XML views), Spring Boot, Spring Security, REST APIs, JWT, Firebase, Unity"},
-  {en:"Databases", es:"Bases de datos", v:"MySQL, PostgreSQL, MongoDB, Firestore"},
-  {en:"Tools", es:"Herramientas", v:"Git, GitHub Actions, Docker, Postman, Figma"},
-  {en:"Languages spoken", es:"Idiomas", v:"Spanish, Catalan, English"}
+  {en:"Languages",es:"Lenguajes",v:["Python","Java","Kotlin","C#","JavaScript","SQL","PHP"]},
+  {en:"Data & AI",es:"Datos e IA",v:["pandas","scikit-learn","OR-Tools","DuckDB","Parquet","Streamlit","Plotly","Jupyter"]},
+  {en:"Apps & back end",es:"Apps y backend",v:["Android","Jetpack Compose","Spring Boot","Spring Security","REST APIs","JWT","Firebase","Unity"]},
+  {en:"Databases & tools",es:"Bases de datos y herramientas",v:["MySQL","PostgreSQL","MongoDB","Firestore","Git","GitHub Actions","Docker","Postman"]},
+  {en:"Spoken languages",es:"Idiomas",v:["Español","Català","English"]}
 ];
-const SKILLS_ES_SPOKEN = "Castellano, catalán, inglés";
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const colours = {l1:"var(--l1)", l2:"var(--l2)", l3:"var(--l3)"};
+let lang = "en", filter = "all";
+const L = (p, k) => p[k + (lang === "es" ? "Es" : "En")] ?? p[lang] ?? "";
 
-function drawMap() {
-  const g = document.getElementById("stations");
-  g.innerHTML = P.map(p => {
-    const ty = p.pos === "above" ? p.y - 26 : p.y + 40;
-    const anchor = p.anchor || "middle";
-    const tx = p.anchor === "end" ? p.x + 40 : p.x;
-    return `<a class="st" href="#${p.id}" aria-label="${esc(p.name)}"><circle cx="${p.x}" cy="${p.y}" r="11" stroke="${colours[p.line]}"/><text x="${tx}" y="${ty}" text-anchor="${anchor}">${esc(p.name)}</text></a>`;
-  }).join("");
+function teamLabel(p) {
+  const t = T[lang];
+  if (p.team > 0) return `${t.team} ${p.team}`;
+  if (p.team === 0) return t.solo;
+  return "";
 }
 
-function render(lang) {
+function renderFilters() {
+  const t = T[lang];
+  const cats = [["all", P.length], ["data"], ["apps"], ["games"]].map(([c]) => [c, c === "all" ? P.length : P.filter(p => p.cat === c).length]);
+  document.getElementById("filters").innerHTML = cats.map(([c, n]) =>
+    `<button type="button" data-f="${c}" aria-pressed="${c === filter}">${esc(t[c])}<span>${n}</span></button>`).join("");
+}
+
+function renderGrid() {
+  const t = T[lang];
+  document.getElementById("grid").innerHTML = P.filter(p => filter === "all" || p.cat === filter).map(p => `
+    <li class="card">
+      <img src="img/${p.id}.webp" alt="" width="1200" height="750" loading="lazy">
+      ${p.progress ? `<span class="flag">${esc(t.progress)}</span>` : p.live ? `<span class="flag live">${esc(t.playable)}</span>` : ""}
+      <div class="body">
+        <h3><button type="button" data-open="${p.id}">${esc(p.name)}</button></h3>
+        <p>${esc(lang === "es" ? p.sumEs : p.sumEn)}</p>
+        <ul class="chips">${[teamLabel(p), ...p.tags].filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+    </li>`).join("");
+}
+
+function openProject(id, push = true) {
+  const p = P.find(x => x.id === id); if (!p) return;
+  const t = T[lang];
+  const meta = [teamLabel(p), p.progress ? t.progress : "", p.live ? t.playable : ""].filter(Boolean);
+  document.getElementById("dBody").innerHTML = `
+    <img src="img/${p.id}.webp" alt="${esc(p.name)}" width="1200" height="750">
+    <div class="in">
+      <h3 id="dTitle">${esc(p.name)}</h3>
+      ${meta.length ? `<ul class="meta">${meta.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
+      <p>${esc(p[lang])}</p>
+      ${p.partEn ? `<div class="part"><b>${esc(t.myPart)}</b>${esc(L(p, "part"))}</div>` : ""}
+      ${p.noteEn ? `<p class="note">${esc(L(p, "note"))}</p>` : ""}
+      <ul class="chips">${p.allTags.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="links">${p.links.map(([k, u], i) => `<a class="cta${i ? " ghost" : ""}" href="${esc(u)}">${esc(t[k])}</a>`).join("")}</div>
+    </div>`;
+  const d = document.getElementById("detail");
+  document.getElementById("close").setAttribute("aria-label", t.close);
+  if (!d.open) d.showModal();
+  d.scrollTop = 0;
+  if (push) history.replaceState(null, "", "#" + id);
+}
+
+function closeProject() {
+  const d = document.getElementById("detail");
+  if (d.open) d.close();
+}
+
+function render() {
   const t = T[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach(el => { if (t[el.dataset.i]) el.textContent = t[el.dataset.i]; });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-
-  document.querySelectorAll("ol.rail").forEach(ol => {
-    ol.innerHTML = P.filter(p => p.line === ol.dataset.line).map(p => {
-      const meta = [];
-      if (p.team > 0) meta.push(`<span>${esc(t.team)} ${p.team}</span>`);
-      if (p.team === 0) meta.push(`<span>${esc(t.solo)}</span>`);
-      if (p.progress) meta.push(`<span class="chip">${esc(t.progress)}</span>`);
-      const part = p.partEn ? `<div class="part"><b>${esc(t.myPart)}</b>${esc(lang === "es" ? p.partEs : p.partEn)}</div>` : "";
-      return `<li class="stop" id="${p.id}">
-        <h3>${esc(p.name)}</h3>
-        ${meta.length ? `<p class="meta">${meta.join("")}</p>` : ""}
-        <p>${esc(lang === "es" ? p.es : p.en)}</p>
-        ${part}
-        <ul class="tags">${p.tags.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-        <div class="links">${p.links.map(([k, u]) => `<a href="${esc(u)}">${esc(t[k])}</a>`).join("")}</div>
-      </li>`;
-    }).join("");
-  });
-
+  renderFilters(); renderGrid();
   document.getElementById("timeline").innerHTML = TIME.map(e =>
-    `<li><span class="when">${esc(e.when)}</span><span class="what">${esc(lang === "es" ? e.es : e.en)}</span><span class="where">${esc(lang === "es" ? e.whereEs : e.whereEn)}</span></li>`).join("");
-
-  document.getElementById("skills").innerHTML = SKILLS.map((s, i) =>
-    `<div><dt>${esc(lang === "es" ? s.es : s.en)}</dt><dd>${esc(lang === "es" && i === SKILLS.length - 1 ? SKILLS_ES_SPOKEN : s.v)}</dd></div>`).join("");
+    `<li><span class="when">${esc(e.when)}</span><span>${esc(e[lang])}<span class="where">${esc(lang === "es" ? e.wEs : e.wEn)}</span></span></li>`).join("");
+  document.getElementById("skills").innerHTML = SKILLS.map(s =>
+    `<div><dt>${esc(s[lang])}</dt><dd><ul>${s.v.map(v => `<li>${esc(v)}</li>`).join("")}</ul></dd></div>`).join("");
+  const d = document.getElementById("detail");
+  if (d.open) { const id = location.hash.slice(1); openProject(id, false); }
 }
 
-function initialLang() {
-  try { const saved = localStorage.getItem("lang"); if (saved === "es" || saved === "en") return saved; } catch (e) {}
-  const nav = (navigator.language || "en").toLowerCase();
-  return nav.startsWith("es") || nav.startsWith("ca") ? "es" : "en";
-}
-
+// Events
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
-  render(b.dataset.lang);
-  try { localStorage.setItem("lang", b.dataset.lang); } catch (e) {}
+  lang = b.dataset.lang; render();
+  try { localStorage.setItem("lang", lang); } catch (e) {}
 }));
+document.getElementById("filters").addEventListener("click", e => {
+  const b = e.target.closest("button[data-f]"); if (!b) return;
+  filter = b.dataset.f; renderFilters(); renderGrid();
+});
+document.getElementById("grid").addEventListener("click", e => {
+  const b = e.target.closest("[data-open]"); if (b) openProject(b.dataset.open);
+});
+const dlg = document.getElementById("detail");
+document.getElementById("close").addEventListener("click", closeProject);
+dlg.addEventListener("click", e => { if (e.target === dlg) closeProject(); });
+dlg.addEventListener("close", () => { if (P.some(p => "#" + p.id === location.hash)) history.replaceState(null, "", "#projects"); });
 
-drawMap();
-render(initialLang());
+// Highlight the section in view
+const links = [...document.querySelectorAll(".bar nav a")];
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id)); });
+}, { rootMargin: "-45% 0px -50% 0px" });
+["projects", "about", "contact"].forEach(id => spy.observe(document.getElementById(id)));
 
-// On narrow screens the map scrolls sideways: start centred on the interchange
-const map = document.querySelector(".map");
-if (map.scrollWidth > map.clientWidth) map.scrollLeft = (map.scrollWidth - map.clientWidth) / 2;
+// Start
+try { const s = localStorage.getItem("lang"); if (s === "es" || s === "en") lang = s; else throw 0; }
+catch (e) { lang = /^(es|ca)/i.test(navigator.language || "") ? "es" : "en"; }
+render();
+const startId = location.hash.slice(1);
+if (P.some(p => p.id === startId)) openProject(startId, false);
+requestAnimationFrame(() => setTimeout(() => document.getElementById("fan").classList.add("open"), 150));
 }
 </script>
 </body>
