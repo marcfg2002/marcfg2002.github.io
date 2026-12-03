@@ -235,14 +235,14 @@ const T = {
     aboutTitle:"About me",aboutText:"I'm a developer from Terrassa (Barcelona). I finished my degree in Multiplatform App Development in 2026 and I'm now doing a Master's in AI & Big Data. I like taking a project from the raw data or the first screen all the way to something people can actually use.",
     contactTitle:"Let's build something",contactText:"I'm looking for a junior role in software, data or AI. Write to me and I'll get back to you quickly.",
     footer:"Hand-coded, no frameworks.",all:"All",data:"Data & AI",apps:"Apps & back end",games:"Games",
-    team:"Team of",teamOnly:"Team",updated:"updated",solo:"Solo",progress:"In progress",playable:"Playable",myPart:"My part",code:"Code",play:"Play it",video:"Watch the video (demo and walkthrough, EN)",vid1:"Code walkthrough, part 1",vid2:"Code walkthrough, part 2",app:"App code",api:"API code",close:"Close"},
+    team:"Team of",teamOnly:"Team",updated:"updated",solo:"Solo",progress:"In progress",playable:"Playable",myPart:"My part",code:"Code",play:"Play it",video:"Watch the video (demo and walkthrough, EN)",vid1:"Code walkthrough, part 1",try:"Try it online",tryNote:"The online demo runs on a free server: the first visit can take up to a minute to wake it up.",vid2:"Code walkthrough, part 2",app:"App code",api:"API code",close:"Close"},
   es:{navProjects:"Proyectos",navAbout:"Sobre mí",navContact:"Contacto",hire:"Contactar",hello:"Busco un puesto junior en Barcelona o en remoto",
     lead:"Construyo software de principio a fin: pipelines de datos y modelos de machine learning en Python, apps Android y backends con Spring Boot.",
     seeWork:"Ver proyectos",projTitle:"Proyectos",projSub:"Abre cualquier proyecto para ver qué hace, qué parte hice yo y el código.",
     aboutTitle:"Sobre mí",aboutText:"Soy desarrollador de Terrassa (Barcelona). Terminé el grado de Desarrollo de Aplicaciones Multiplataforma en 2026 y ahora estoy haciendo un máster en IA y Big Data. Me gusta llevar un proyecto desde los datos en bruto o la primera pantalla hasta algo que la gente pueda usar de verdad.",
     contactTitle:"Construyamos algo",contactText:"Busco un puesto junior de software, datos o IA. Escríbeme y te contesto rápido.",
     footer:"Hecha a mano, sin frameworks.",all:"Todos",data:"Datos e IA",apps:"Apps y backend",games:"Juegos",
-    team:"Equipo de",teamOnly:"En equipo",updated:"actualizado en",solo:"Individual",progress:"En curso",playable:"Se puede jugar",myPart:"Mi parte",code:"Código",play:"Jugar",video:"Ver el vídeo (demo y explicación, en inglés)",vid1:"Explicación del código, parte 1",vid2:"Explicación del código, parte 2",app:"Código de la app",api:"Código de la API",close:"Cerrar"}
+    team:"Equipo de",teamOnly:"En equipo",updated:"actualizado en",solo:"Individual",progress:"En curso",playable:"Se puede jugar",myPart:"Mi parte",code:"Código",play:"Jugar",video:"Ver el vídeo (demo y explicación, en inglés)",vid1:"Explicación del código, parte 1",try:"Probarlo online",tryNote:"La demo online está en un servidor gratuito: la primera visita puede tardar hasta un minuto en despertarlo.",vid2:"Explicación del código, parte 2",app:"Código de la app",api:"Código de la API",close:"Cerrar"}
 };
 
 const P = [
@@ -262,7 +262,7 @@ const P = [
   es:"Planificación de reparto para una empresa de Mataró con clientes en España, Portugal y Andorra. Es un problema de rutas con capacidad y ventanas de tiempo, resuelto con OR-Tools sobre una matriz real de distancias por carretera. Un simulador en Streamlit permite cambiar la flota y ver las rutas en el mapa. 182 tests automáticos.",
   partEn:"Loading the MySQL database, the road-distance matrix with OSRM, and the Streamlit simulator connected to the route optimiser.",
   partEs:"La carga de la base de datos MySQL, la matriz de distancias por carretera con OSRM y el simulador en Streamlit conectado al optimizador de rutas.",
-  allTags:["Python","OR-Tools","OSRM","pandas","Streamlit","Folium","pytest"],links:[["code","https://github.com/marcfg2002/IA-Delivery-Routes"]]},
+  allTags:["Python","OR-Tools","OSRM","pandas","Streamlit","Folium","pytest"],links:[["try","https://ia-delivery-routes.onrender.com"],["code","https://github.com/marcfg2002/IA-Delivery-Routes"]]},
  {id:"sentiment",year:"2026",cat:"data",name:"Amazon Sentiment Analysis",team:-2,tags:["Python","PyTorch","Transformers","Streamlit"],
   sumEn:"Is a Spanish Amazon review positive, neutral or negative? Four models compared fairly, the best one in a web app.",
   sumEs:"¿Una reseña de Amazon en español es positiva, neutra o negativa? Cuatro modelos comparados en igualdad y el mejor, en una app web.",
@@ -401,6 +401,7 @@ function openProject(id, push = true) {
       ${p.partEn ? `<div class="part"><b>${esc(t.myPart)}</b>${esc(L(p, "part"))}</div>` : ""}
       ${p.noteEn ? `<p class="note">${esc(L(p, "note"))}</p>` : ""}
       <ul class="chips">${p.allTags.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      ${p.links.some(([k]) => k === "try") ? `<p class="note">${esc(t.tryNote)}</p>` : ""}
       <div class="links">${p.links.map(([k, u], i) => `<a class="cta${i ? " ghost" : ""}" href="${esc(u)}">${esc(t[k])}</a>`).join("")}</div>
     </div>`;
   const d = document.getElementById("detail");
