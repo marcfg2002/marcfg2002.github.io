@@ -235,14 +235,14 @@ const T = {
     aboutTitle:"About me",aboutText:"I'm a developer from Terrassa (Barcelona). I finished my degree in Multiplatform App Development in 2026 and I'm now doing a Master's in AI & Big Data. I like taking a project from the raw data or the first screen all the way to something people can actually use.",
     contactTitle:"Let's build something",contactText:"I'm looking for a junior role in software, data or AI. Write to me and I'll get back to you quickly.",
     footer:"Hand-coded, no frameworks.",all:"All",data:"Data & AI",apps:"Apps & back end",games:"Games",
-    team:"Team of",teamOnly:"Team",updated:"updated",solo:"Solo",progress:"In progress",playable:"Playable",myPart:"My part",code:"Code",play:"Play it",app:"App code",api:"API code",close:"Close"},
+    team:"Team of",teamOnly:"Team",updated:"updated",solo:"Solo",progress:"In progress",playable:"Playable",myPart:"My part",code:"Code",play:"Play it",video:"Watch the video (demo and walkthrough, EN)",app:"App code",api:"API code",close:"Close"},
   es:{navProjects:"Proyectos",navAbout:"Sobre mí",navContact:"Contacto",hire:"Contactar",hello:"Busco un puesto junior en Barcelona o en remoto",
     lead:"Construyo software de principio a fin: pipelines de datos y modelos de machine learning en Python, apps Android y backends con Spring Boot.",
     seeWork:"Ver proyectos",projTitle:"Proyectos",projSub:"Abre cualquier proyecto para ver qué hace, qué parte hice yo y el código.",
     aboutTitle:"Sobre mí",aboutText:"Soy desarrollador de Terrassa (Barcelona). Terminé el grado de Desarrollo de Aplicaciones Multiplataforma en 2026 y ahora estoy haciendo un máster en IA y Big Data. Me gusta llevar un proyecto desde los datos en bruto o la primera pantalla hasta algo que la gente pueda usar de verdad.",
     contactTitle:"Construyamos algo",contactText:"Busco un puesto junior de software, datos o IA. Escríbeme y te contesto rápido.",
     footer:"Hecha a mano, sin frameworks.",all:"Todos",data:"Datos e IA",apps:"Apps y backend",games:"Juegos",
-    team:"Equipo de",teamOnly:"En equipo",updated:"actualizado en",solo:"Individual",progress:"En curso",playable:"Se puede jugar",myPart:"Mi parte",code:"Código",play:"Jugar",app:"Código de la app",api:"Código de la API",close:"Cerrar"}
+    team:"Equipo de",teamOnly:"En equipo",updated:"actualizado en",solo:"Individual",progress:"En curso",playable:"Se puede jugar",myPart:"Mi parte",code:"Código",play:"Jugar",video:"Ver el vídeo (demo y explicación, en inglés)",app:"Código de la app",api:"Código de la API",close:"Cerrar"}
 };
 
 const P = [
@@ -266,8 +266,8 @@ const P = [
  {id:"sentiment",year:"2026",cat:"data",name:"Amazon Sentiment Analysis",team:-2,tags:["Python","PyTorch","Transformers","Streamlit"],
   sumEn:"Is a Spanish Amazon review positive, neutral or negative? Four models compared fairly, the best one in a web app.",
   sumEs:"¿Una reseña de Amazon en español es positiva, neutra o negativa? Cuatro modelos comparados en igualdad y el mejor, en una app web.",
-  en:"NLP and transfer learning: pretrained Spanish Transformers (BETO, DistilBERT-es, multilingual MiniLM) with a hand-built PyTorch classification head, compared against a TF-IDF + logistic regression baseline on 13,500 balanced reviews. The winner is chosen by validation macro F1 and confirmed on test, then partially fine-tuned. A Streamlit dashboard classifies pasted reviews or a whole CSV and shows the sentiment split and average polarity.",
-  es:"PLN y transfer learning: Transformers preentrenados en español (BETO, DistilBERT-es y MiniLM multilingüe) con un cabezal de clasificación hecho a mano en PyTorch, comparados con una línea base TF-IDF + regresión logística sobre 13.500 reseñas equilibradas. El ganador se elige por F1 macro en validación y se confirma en test, y después se le aplica fine-tuning parcial. Un dashboard en Streamlit clasifica reseñas pegadas o un CSV entero y muestra el reparto de sentimiento y la polaridad media.",
+  en:"NLP and transfer learning: pretrained Spanish Transformers (BETO, DistilBERT-es, multilingual MiniLM) with a hand-built PyTorch classification head, compared against a TF-IDF + logistic regression baseline on 13,500 balanced reviews. The winner is chosen by validation macro F1 and confirmed on test, then partially fine-tuned. A Streamlit dashboard reads reviews from a URL (a web page or a public data file) or pasted text, and shows the sentiment split, the average polarity and a card per review with its confidence.",
+  es:"PLN y transfer learning: Transformers preentrenados en español (BETO, DistilBERT-es y MiniLM multilingüe) con un cabezal de clasificación hecho a mano en PyTorch, comparados con una línea base TF-IDF + regresión logística sobre 13.500 reseñas equilibradas. El ganador se elige por F1 macro en validación y se confirma en test, y después se le aplica fine-tuning parcial. Un dashboard en Streamlit lee las reseñas desde una URL (una página web o un fichero de datos público) o pegadas, y muestra el reparto de sentimiento, la polaridad media y una tarjeta por reseña con su confianza.",
   noteEn:"Master's NLP assignment, done as a team.",noteEs:"Práctica de PLN del máster, hecha en equipo.",
   allTags:["Python","PyTorch","Hugging Face Transformers","scikit-learn","pandas","Streamlit"],links:[["code","https://github.com/marcfg2002/Amazon-Sentiment-Analysis"]]},
  {id:"imdb",year:"2026",cat:"data",name:"IMDb Score Predictor",team:0,tags:["Python","scikit-learn","Streamlit"],
@@ -297,7 +297,7 @@ const P = [
   es:"Proyecto final del grado. Una experiencia móvil que mezcla historia, puzzles y mecánicas de hardware como el acelerómetro y el cargador, con cuentas, login con Google y un ranking servido por una API en Spring Boot.",
   partEn:"The fake OS and system-update screens (accelerometer and charger mechanics), login and registration, and moving the app's logic into ViewModels. In the API: Google login, JWT sessions, BCrypt password hashing and the ranking.",
   partEs:"El sistema operativo falso y la pantalla de actualización (mecánicas de acelerómetro y cargador), el login y el registro, y el paso de la lógica a ViewModels. En la API: login con Google, sesiones JWT, cifrado de contraseñas con BCrypt y el ranking.",
-  allTags:["Kotlin","Jetpack Compose","Retrofit","Spring Boot","JWT","MySQL"],links:[["app","https://github.com/EricRodriguezRojo/Cocky_Camel_Room404_FE"],["api","https://github.com/EricRodriguezRojo/Cocky_Camel_Room404_BE"]]},
+  allTags:["Kotlin","Jetpack Compose","Retrofit","Spring Boot","JWT","MySQL"],links:[["video","https://drive.google.com/file/d/1gZ5GRoKJUIE9CKTvATkmYlKITGP0Quy_/view"],["app","https://github.com/EricRodriguezRojo/Cocky_Camel_Room404_FE"],["api","https://github.com/EricRodriguezRojo/Cocky_Camel_Room404_BE"]]},
  {id:"hospital",year:"2025",cat:"apps",name:"Hospital Nurse App",team:3,tags:["Kotlin","Spring Boot","CI"],
   sumEn:"Android app and REST API to manage a hospital's nursing staff.",
   sumEs:"App Android y API REST para gestionar el personal de enfermería de un hospital.",
