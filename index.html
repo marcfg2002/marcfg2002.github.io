@@ -234,14 +234,14 @@ const T = {
     aboutTitle:"About me",aboutText:"I'm a developer from Terrassa (Barcelona). I finished my degree in Multiplatform App Development in 2026 and I'm now doing a Master's in AI & Big Data. I like taking a project from the raw data or the first screen all the way to something people can actually use.",
     contactTitle:"Let's build something",contactText:"I'm looking for a junior role in software, data or AI. Write to me and I'll get back to you quickly.",
     footer:"Hand-coded, no frameworks.",all:"All",data:"Data & AI",apps:"Apps & back end",games:"Games",
-    team:"Team of",solo:"Solo",progress:"In progress",playable:"Playable",myPart:"My part",code:"Code",play:"Play it",app:"App code",api:"API code",close:"Close"},
+    team:"Team of",teamOnly:"Team",solo:"Solo",progress:"In progress",playable:"Playable",myPart:"My part",code:"Code",play:"Play it",app:"App code",api:"API code",close:"Close"},
   es:{navProjects:"Proyectos",navAbout:"Sobre mí",navContact:"Contacto",hire:"Contactar",hello:"Busco un puesto junior en Barcelona o en remoto",
     lead:"Construyo software de principio a fin: pipelines de datos y modelos de machine learning en Python, apps Android y backends con Spring Boot.",
     seeWork:"Ver proyectos",projTitle:"Proyectos",projSub:"Abre cualquier proyecto para ver qué hace, qué parte hice yo y el código.",
     aboutTitle:"Sobre mí",aboutText:"Soy desarrollador de Terrassa (Barcelona). Terminé el grado de Desarrollo de Aplicaciones Multiplataforma en 2026 y ahora estoy haciendo un máster en IA y Big Data. Me gusta llevar un proyecto desde los datos en bruto o la primera pantalla hasta algo que la gente pueda usar de verdad.",
     contactTitle:"Construyamos algo",contactText:"Busco un puesto junior de software, datos o IA. Escríbeme y te contesto rápido.",
     footer:"Hecha a mano, sin frameworks.",all:"Todos",data:"Datos e IA",apps:"Apps y backend",games:"Juegos",
-    team:"Equipo de",solo:"Individual",progress:"En curso",playable:"Se puede jugar",myPart:"Mi parte",code:"Código",play:"Jugar",app:"Código de la app",api:"Código de la API",close:"Cerrar"}
+    team:"Equipo de",teamOnly:"En equipo",solo:"Individual",progress:"En curso",playable:"Se puede jugar",myPart:"Mi parte",code:"Código",play:"Jugar",app:"Código de la app",api:"Código de la API",close:"Cerrar"}
 };
 
 const P = [
@@ -261,6 +261,13 @@ const P = [
   partEn:"Loading the MySQL database, the road-distance matrix with OSRM, and the Streamlit simulator connected to the route optimiser.",
   partEs:"La carga de la base de datos MySQL, la matriz de distancias por carretera con OSRM y el simulador en Streamlit conectado al optimizador de rutas.",
   allTags:["Python","OR-Tools","OSRM","pandas","Streamlit","Folium","pytest"],links:[["code","https://github.com/marcfg2002/IA-Delivery-Routes"]]},
+ {id:"sentiment",cat:"data",name:"Amazon Sentiment Analysis",team:-2,tags:["Python","PyTorch","Transformers","Streamlit"],
+  sumEn:"Is a Spanish Amazon review positive, neutral or negative? Four models compared fairly, the best one in a web app.",
+  sumEs:"¿Una reseña de Amazon en español es positiva, neutra o negativa? Cuatro modelos comparados en igualdad y el mejor, en una app web.",
+  en:"NLP and transfer learning: pretrained Spanish Transformers (BETO, DistilBERT-es, multilingual MiniLM) with a hand-built PyTorch classification head, compared against a TF-IDF + logistic regression baseline on 13,500 balanced reviews. The winner is chosen by validation macro F1 and confirmed on test, then partially fine-tuned. A Streamlit dashboard classifies pasted reviews or a whole CSV and shows the sentiment split and average polarity.",
+  es:"PLN y transfer learning: Transformers preentrenados en español (BETO, DistilBERT-es y MiniLM multilingüe) con un cabezal de clasificación hecho a mano en PyTorch, comparados con una línea base TF-IDF + regresión logística sobre 13.500 reseñas equilibradas. El ganador se elige por F1 macro en validación y se confirma en test, y después se le aplica fine-tuning parcial. Un dashboard en Streamlit clasifica reseñas pegadas o un CSV entero y muestra el reparto de sentimiento y la polaridad media.",
+  noteEn:"Master's NLP assignment, done as a team.",noteEs:"Práctica de PLN del máster, hecha en equipo.",
+  allTags:["Python","PyTorch","Hugging Face Transformers","scikit-learn","pandas","Streamlit"],links:[["code","https://github.com/marcfg2002/Amazon-Sentiment-Analysis"]]},
  {id:"imdb",cat:"data",name:"IMDb Score Predictor",team:0,tags:["Python","scikit-learn","Streamlit"],
   sumEn:"Predicts a film's IMDb rating and compares four different approaches side by side.",
   sumEs:"Predice la nota IMDb de una película y compara cuatro enfoques distintos.",
@@ -324,6 +331,9 @@ const P = [
   allTags:["JavaScript","Three.js","PWA"],links:[["play","https://marcfg2002.github.io/guerra-de-fogones/"],["code","https://github.com/marcfg2002/guerra-de-fogones"]]}
 ];
 
+const ORDER = ["cpd","delivery","sentiment","room404","roap","imdb","hospital","bergants","dragon","alba","mansion","fogones"];
+P.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+
 const TIME = [
   {when:"2026 – 27",en:"Master's in AI & Big Data",es:"Máster en IA y Big Data",wEn:"Stucom Pelai, Barcelona. Official specialisation course, 600 hours, in progress",wEs:"Stucom Pelai, Barcelona. Curso oficial de especialización, 600 horas, en curso"},
   {when:"2026",en:"Degree in Multiplatform App Development (DAM)",es:"Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)",wEn:"Stucom Pelai, Barcelona",wEs:"Stucom Pelai, Barcelona"},
@@ -345,6 +355,7 @@ function teamLabel(p) {
   const t = T[lang];
   if (p.team > 0) return `${t.team} ${p.team}`;
   if (p.team === 0) return t.solo;
+  if (p.team === -2) return t.teamOnly;
   return "";
 }
 
