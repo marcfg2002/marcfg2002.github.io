@@ -122,11 +122,24 @@ dialog .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .time li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px}
 .time .when{font-weight:800}
 .time .where{display:block;color:var(--muted);font-size:15px}
-.skills{display:grid;gap:18px;margin:0}
+.skills{display:grid;gap:18px;margin:0;align-content:start}
 .skills dt{font-weight:800;margin-bottom:6px}
 .skills dd{margin:0}
 .skills ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .skills li{font-size:15px;padding:5px 12px;border-radius:999px;background:var(--soft)}
+
+.mini{font-size:18px;font-weight:800;margin:36px 0 12px}
+.certs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.certs li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:12px 16px;border-radius:14px;background:var(--soft)}
+.certs b{font-weight:700}.certs span{color:var(--muted);font-size:15px}
+
+/* Value */
+.values{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin:0;padding:0;list-style:none}
+.values li{border-radius:20px;background:var(--soft);border:1px solid var(--line);padding:22px 22px 24px;display:flex;flex-direction:column;gap:6px}
+.values .stat{font-size:clamp(38px,4vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--accent)}
+.values .unit{font-size:15px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.values h3{margin:0;font-size:20px;line-height:1.2}
+.values p{margin:0;color:var(--muted);font-size:16px}
 
 /* Contact */
 .contact{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(32px,6vw,72px);display:grid;gap:18px}
@@ -201,8 +214,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         </div>
         <p class="intro" data-i="aboutText">I'm a developer from Terrassa (Barcelona). I finished my degree in Multiplatform App Development in 2026 and I'm now doing a Master's in AI & Big Data. I like taking a project from the raw data or the first screen all the way to something people can actually use.</p>
         <ol class="time" id="timeline"></ol>
+        <h3 class="mini" data-i="certTitle">Certifications</h3>
+        <ul class="certs" id="certs"></ul>
       </div>
       <dl class="skills" id="skills"></dl>
+    </div>
+  </section>
+
+  <section class="band" id="value" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2 data-i="valTitle">What I bring</h2>
+          <p class="sub" data-i="valSub">No empty adjectives: things I've already done.</p>
+        </div>
+      </div>
+      <ul class="values" id="values"></ul>
     </div>
   </section>
 
@@ -237,14 +264,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <script>
 {
 const T = {
-  en:{navProjects:"Projects",cv:"Download CV",hi:"Hi, I'm Marc 👋",navAbout:"About",navContact:"Contact",hire:"Get in touch",hello:"Open to junior roles in Barcelona or remote",
+  en:{navProjects:"Projects",certTitle:"Certifications",valTitle:"What I bring",valSub:"No empty adjectives: things I've already done.",cv:"Download CV",hi:"Hi, I'm Marc 👋",navAbout:"About",navContact:"Contact",hire:"Get in touch",hello:"Open to junior roles in Barcelona or remote",
     lead:"I build software end to end: data pipelines and machine-learning models in Python, Android apps and Spring Boot back ends.",
     seeWork:"See my work",projTitle:"Projects",projSub:"Open any project to see what it does, what I built and the code.",
     aboutTitle:"About me",aboutText:"I'm a developer from Terrassa (Barcelona). I finished my degree in Multiplatform App Development in 2026 and I'm now doing a Master's in AI & Big Data. I like taking a project from the raw data or the first screen all the way to something people can actually use.",
     contactTitle:"Let's build something",contactText:"I'm looking for a junior role in software, data or AI. Write to me and I'll get back to you quickly.",
     footer:"Hand-coded, no frameworks.",all:"All",data:"Data & AI",apps:"Apps & back end",games:"Games",
     team:"Team of",teamOnly:"Team",updated:"updated",solo:"Solo",progress:"In progress",playable:"Playable",myPart:"My part",code:"Code",play:"Play it",video:"Watch the video (demo and walkthrough, EN)",vid1:"Code walkthrough, part 1",try:"Try it online",tryNote:"The online demo runs on a free server: the first visit can take up to a minute to wake it up.",vid2:"Code walkthrough, part 2",app:"App code",api:"API code",close:"Close"},
-  es:{navProjects:"Proyectos",cv:"Descargar CV",hi:"Hola, soy Marc 👋",navAbout:"Sobre mí",navContact:"Contacto",hire:"Contactar",hello:"Busco un puesto junior en Barcelona o en remoto",
+  es:{navProjects:"Proyectos",certTitle:"Certificaciones",valTitle:"Lo que aporto",valSub:"Sin adjetivos vacíos: cosas que ya he hecho.",cv:"Descargar CV",hi:"Hola, soy Marc 👋",navAbout:"Sobre mí",navContact:"Contacto",hire:"Contactar",hello:"Busco un puesto junior en Barcelona o en remoto",
     lead:"Construyo software de principio a fin: pipelines de datos y modelos de machine learning en Python, apps Android y backends con Spring Boot.",
     seeWork:"Ver proyectos",projTitle:"Proyectos",projSub:"Abre cualquier proyecto para ver qué hace, qué parte hice yo y el código.",
     aboutTitle:"Sobre mí",aboutText:"Soy desarrollador de Terrassa (Barcelona). Terminé el grado de Desarrollo de Aplicaciones Multiplataforma en 2026 y ahora estoy haciendo un máster en IA y Big Data. Me gusta llevar un proyecto desde los datos en bruto o la primera pantalla hasta algo que la gente pueda usar de verdad.",
@@ -348,8 +375,31 @@ P.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 
 const TIME = [
   {when:"2026 – 27",en:"Master's in AI & Big Data",es:"Máster en IA y Big Data",wEn:"Stucom Pelai, Barcelona. Official specialisation course, 600 hours, in progress",wEs:"Stucom Pelai, Barcelona. Curso oficial de especialización, 600 horas, en curso"},
-  {when:"2026",en:"Degree in Multiplatform App Development (DAM)",es:"Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)",wEn:"Stucom Pelai, Barcelona",wEs:"Stucom Pelai, Barcelona"},
-  {when:"2023",en:"Programming internship",es:"Prácticas de programación",wEn:"HTH Sinus Electronic, Filsum (Germany)",wEs:"HTH Sinus Electronic, Filsum (Alemania)"}
+  {when:"2024 – 26",en:"Degree in Multiplatform App Development (DAM)",es:"Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)",wEn:"1st year at Institut Nicolau Copèrnic (Terrassa), 2nd year and final project at Stucom Pelai (Barcelona)",wEs:"1.er curso en el Institut Nicolau Copèrnic (Terrassa), 2.º curso y proyecto final en Stucom Pelai (Barcelona)"},
+  {when:"2023 – 25",en:"Customer service, part-time",es:"Atención al cliente, a tiempo parcial",wEn:"ZARA, Pull&Bear and La Tagliatella (Barcelona and Terrassa), combined with my studies",wEs:"ZARA, Pull&Bear y La Tagliatella (Barcelona y Terrassa), compaginado con los estudios"},
+  {when:"2023",en:"Software development intern · 5 months",es:"Programador en prácticas · 5 meses",wEn:"HTH Sinus Electronic, Filsum (Germany). Built features for the company's internal ERP and moved data from the corporate database into it, in an international team working in English",wEs:"HTH Sinus Electronic, Filsum (Alemania). Desarrollé funcionalidades del ERP interno y migré datos desde la base de datos corporativa, en un equipo internacional que trabajaba en inglés"}
+];
+
+const CERTS = [
+  {en:"Cambridge B2 First (FCE)",es:"Cambridge B2 First (FCE)",by:"Cambridge English · 2018"},
+  {en:"Machine Learning using Python",es:"Machine Learning using Python",by:"Simplilearn · 2026"},
+  {en:"Introduction to Neural Networks",es:"Introduction to Neural Networks",by:"Simplilearn · 2026"},
+  {en:"Introduction to Artificial Intelligence",es:"Introduction to Artificial Intelligence",by:"Simplilearn · 2026"}
+];
+
+const VALUES = [
+  {stat:"6",uEn:"team projects",uEs:"proyectos en equipo",en:"Teamwork",es:"Trabajo en equipo",
+   pEn:"From the DAM to the Master's, in teams of three with Git, branches and split tasks. In every one I can tell you exactly which part was mine.",
+   pEs:"Del DAM al máster, en grupos de tres con Git, ramas y tareas repartidas. En cada uno sé decir exactamente qué parte hice yo."},
+  {stat:"182",uEn:"automated tests",uEs:"tests automáticos",en:"Problem solving",es:"Resolución de problemas",
+   pEn:"From messy public data (INE, REE, AEMET…) to a model that scores every town in Spain, and from a delivery problem to a tested route optimiser.",
+   pEs:"De datos públicos desordenados (INE, REE, AEMET…) a un modelo que puntúa cada municipio de España, y de un problema de reparto a un optimizador de rutas con tests."},
+  {stat:"5",uEn:"months working in English",uEs:"meses trabajando en inglés",en:"Communication",es:"Comunicación",
+   pEn:"An internship in Germany in an international team, plus years of customer service at ZARA and in restaurants.",
+   pEs:"Prácticas en Alemania en un equipo internacional, y años de atención al cliente en ZARA y en hostelería."},
+  {stat:"3",uEn:"games of my own, playable",uEs:"juegos propios que se pueden jugar",en:"Proactivity",es:"Proactividad",
+   pEn:"Outside class I build and publish my own web games, and I went back to ROAP ERP to upgrade it to Spring Boot 3.5 and add inventory.",
+   pEs:"Fuera de clase hago y publico mis propios juegos web, y volví a ROAP ERP para actualizarlo a Spring Boot 3.5 y añadirle inventario."}
 ];
 const SKILLS = [
   {en:"Languages",es:"Lenguajes",v:["Python","Java","Kotlin","C#","JavaScript","SQL","PHP"]},
@@ -433,6 +483,10 @@ function render() {
   renderFilters(); renderGrid();
   document.getElementById("timeline").innerHTML = TIME.map(e =>
     `<li><span class="when">${esc(e.when)}</span><span>${esc(e[lang])}<span class="where">${esc(lang === "es" ? e.wEs : e.wEn)}</span></span></li>`).join("");
+  document.getElementById("certs").innerHTML = CERTS.map(c =>
+    `<li><b>${esc(c[lang])}</b><span>${esc(c.by)}</span></li>`).join("");
+  document.getElementById("values").innerHTML = VALUES.map(v =>
+    `<li><span class="stat">${esc(v.stat)}</span><span class="unit">${esc(lang === "es" ? v.uEs : v.uEn)}</span><h3>${esc(v[lang])}</h3><p>${esc(lang === "es" ? v.pEs : v.pEn)}</p></li>`).join("");
   document.getElementById("skills").innerHTML = SKILLS.map(s =>
     `<div><dt>${esc(s[lang])}</dt><dd><ul>${s.v.map(v => `<li>${esc(v)}</li>`).join("")}</ul></dd></div>`).join("");
   const d = document.getElementById("detail");
