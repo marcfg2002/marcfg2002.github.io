@@ -435,7 +435,7 @@ function renderGrid() {
   const t = T[lang];
   document.getElementById("grid").innerHTML = P.filter(p => filter === "all" || p.cat === filter).map(p => `
     <li class="card">
-      <img src="img/${p.id}.webp" alt="" width="1200" height="750" loading="lazy">
+      <img src="img/${p.id}.webp?v=20261223" alt="" width="1200" height="750" loading="lazy">
       ${p.progress ? `<span class="flag">${esc(t.progress)}</span>` : p.live ? `<span class="flag live">${esc(t.playable)}</span>` : ""}
       <div class="body">
         <h3><button type="button" data-open="${p.id}">${esc(p.name)}</button></h3>
@@ -450,7 +450,7 @@ function openProject(id, push = true) {
   const t = T[lang];
   const meta = [yearLabel(p), teamLabel(p), p.progress ? t.progress : "", p.live ? t.playable : ""].filter(Boolean);
   document.getElementById("dBody").innerHTML = `
-    <img src="img/${p.id}.webp" alt="${esc(p.name)}" width="1200" height="750">
+    <img src="img/${p.id}.webp?v=20261223" alt="${esc(p.name)}" width="1200" height="750">
     <div class="in">
       <h3 id="dTitle">${esc(p.name)}</h3>
       ${meta.length ? `<ul class="meta">${meta.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
