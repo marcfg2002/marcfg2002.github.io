@@ -334,14 +334,14 @@ const P = [
   partEn:"The fake OS and system-update screens (accelerometer and charger mechanics), login and registration, and moving the app's logic into ViewModels. In the API: Google login, JWT sessions, BCrypt password hashing and the ranking.",
   partEs:"El sistema operativo falso y la pantalla de actualización (mecánicas de acelerómetro y cargador), el login y el registro, y el paso de la lógica a ViewModels. En la API: login con Google, sesiones JWT, cifrado de contraseñas con BCrypt y el ranking.",
   allTags:["Kotlin","Jetpack Compose","Retrofit","Spring Boot","JWT","MySQL"],links:[["video","https://drive.google.com/file/d/1gZ5GRoKJUIE9CKTvATkmYlKITGP0Quy_/view"],["app","https://github.com/EricRodriguezRojo/Cocky_Camel_Room404_FE"],["api","https://github.com/EricRodriguezRojo/Cocky_Camel_Room404_BE"]]},
- {id:"hospital",year:"2025",cat:"apps",name:"Hospital Nurse App",team:3,tags:["Kotlin","Spring Boot","CI"],
-  sumEn:"Android app and REST API to manage a hospital's nursing staff.",
-  sumEs:"App Android y API REST para gestionar el personal de enfermería de un hospital.",
-  en:"Login and registration, a searchable nurse directory and profiles, with a shared cloud database and a continuous-integration pipeline that runs the tests on every push.",
-  es:"Login y registro, un directorio de enfermeras con búsqueda y perfiles, con base de datos compartida en la nube y un pipeline de integración continua que ejecuta los tests en cada push.",
-  partEn:"The nurse REST API (create, read, update, delete and login), the GitHub Actions pipeline, and the login, registration, search and nurse-list screens in the app.",
-  partEs:"La API REST de enfermeras (alta, consulta, edición, baja y login), el pipeline de GitHub Actions y las pantallas de login, registro, búsqueda y lista de enfermeras.",
-  allTags:["Kotlin","Jetpack Compose","Retrofit","Spring Boot","MySQL","GitHub Actions"],links:[["app","https://github.com/EricRodriguezRojo/Cocky_Camel_FE"],["api","https://github.com/EricRodriguezRojo/Cocky_Camel_Hospital"]]},
+ {id:"hospital",year:"2025",upd:"2026",cat:"apps",name:"Hospital Nurse App",team:3,tags:["Kotlin","Spring Boot","CI"],
+  sumEn:"Android app and REST API for a hospital's nurses: appointments, patients and visit history.",
+  sumEs:"App Android y API REST para la enfermería de un hospital: agenda, pacientes e historial de visitas.",
+  en:"Each nurse has a schedule that doesn't allow overlapping appointments, patient records with allergies and medical history, and a visit history with vital signs that can't be edited afterwards. The API encrypts passwords and uses sessions, and continuous integration runs the tests of both on every push.",
+  es:"Cada enfermero tiene una agenda que no deja solapar consultas, fichas de pacientes con alergias y antecedentes, y un historial de visitas con constantes vitales que no se puede cambiar después. La API cifra las contraseñas y usa sesiones, y la integración continua ejecuta los tests de ambas en cada push.",
+  partEn:"The nurse REST API (create, read, update, delete and login), the GitHub Actions pipeline, and the login, registration, search and nurse-list screens in the app. In 2026 I redesigned the app and added the schedule, patients, visit history and secure sessions.",
+  partEs:"La API REST de enfermeras (alta, consulta, edición, baja y login), el pipeline de GitHub Actions y las pantallas de login, registro, búsqueda y lista de enfermeras. En 2026 rediseñé la app y añadí la agenda, los pacientes, el historial de visitas y las sesiones seguras.",
+  allTags:["Kotlin","Jetpack Compose","Retrofit","Spring Boot","MySQL","GitHub Actions"],links:[["app","https://github.com/marcfg2002/hospital-nurse-app"],["api","https://github.com/marcfg2002/hospital-nurse-api"]]},
  {id:"dragon",year:"2026",cat:"games",name:"Dragon Gold Run",team:0,tags:["Unity","C#","Multiplayer"],
   sumEn:"2D platformer with accounts, cloud saves, a ranking and a one-on-one LAN race.",
   sumEs:"Plataformas 2D con cuentas, partidas en la nube, ranking y carrera uno contra uno en red local.",
@@ -435,7 +435,7 @@ function renderGrid() {
   const t = T[lang];
   document.getElementById("grid").innerHTML = P.filter(p => filter === "all" || p.cat === filter).map(p => `
     <li class="card">
-      <img src="img/${p.id}.webp?v=20261223b" alt="" width="1200" height="750" loading="lazy">
+      <img src="img/${p.id}.webp?v=20261223c" alt="" width="1200" height="750" loading="lazy">
       ${p.progress ? `<span class="flag">${esc(t.progress)}</span>` : p.live ? `<span class="flag live">${esc(t.playable)}</span>` : ""}
       <div class="body">
         <h3><button type="button" data-open="${p.id}">${esc(p.name)}</button></h3>
@@ -450,7 +450,7 @@ function openProject(id, push = true) {
   const t = T[lang];
   const meta = [yearLabel(p), teamLabel(p), p.progress ? t.progress : "", p.live ? t.playable : ""].filter(Boolean);
   document.getElementById("dBody").innerHTML = `
-    <img src="img/${p.id}.webp?v=20261223b" alt="${esc(p.name)}" width="1200" height="750">
+    <img src="img/${p.id}.webp?v=20261223c" alt="${esc(p.name)}" width="1200" height="750">
     <div class="in">
       <h3 id="dTitle">${esc(p.name)}</h3>
       ${meta.length ? `<ul class="meta">${meta.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
